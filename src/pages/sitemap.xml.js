@@ -5,7 +5,7 @@ import { episodes, news } from '../data/editorial.js';
 export function GET({ site }) {
   const routes = [
     ...new Set(published.flatMap(item => [`/${item.collection}/`, item.href])),
-    '/network/', '/mallratts/', '/news/', '/shows/', '/ask/', '/contribute/',
+    '/network/', '/mallratts/', '/news/', '/shows/', '/ask/', '/contribute/', '/diagnostic/',
     ...news.map((entry) => `/news/${entry.slug}/`),
     ...episodes.map((entry) => `/shows/episode/${entry.slug}/`),
   ];
