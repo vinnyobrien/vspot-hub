@@ -159,7 +159,7 @@ const studioArt = '/brand/hero-backlot.jpg';
   .lead-summary { font-size: 1.12rem; max-width: 51ch; }
   .read-story { display: inline-block; font-weight: 600; color: var(--accent); margin-top: 16px; }
   .briefs .card:first-child { border-top: 0; padding-top: 0; }
-  .reference-desk { display: grid; grid-template-columns: 1.06fr 1fr; gap: 1px; border: 1px solid var(--rule); background: var(--rule); }
+  .reference-desk { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: 1px; border: 1px solid var(--rule); background: var(--rule); }
   .ask-promo, .library-promo { background: #ede6dd; padding: clamp(17px, 2.8vw, 32px); }
   .library-promo { background: #f7f3eb; }
   .library-promo ul { padding-left: 1.15em; margin: 8px 0 10px; }
@@ -179,9 +179,12 @@ const studioArt = '/brand/hero-backlot.jpg';
   .studio-shows a:focus-visible { outline-color: #f0c797; }
   .newsletter-banner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 20px; padding: clamp(18px, 3.2vw, 34px); border-block: 1px solid var(--rule); background: #eae3db; }
   @media (max-width: 680px) {
-    .front-grid, .reference-desk { grid-template-columns: 1fr; }
+    .front-grid, .reference-desk { grid-template-columns: minmax(0, 1fr); }
     .front-header { min-height: 165px; }
     .studio-art { width: 100%; }
     .front-header::before { background: linear-gradient(90deg, #121528f5 1%, #121528de 62%, #12152891 100%); }
+  }
+  @media (max-width: 350px) {
+    .front-header h1 { font-size: 2.05rem; }
   }
 </style>
