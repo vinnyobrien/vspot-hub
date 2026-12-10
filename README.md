@@ -1,12 +1,19 @@
 # The V-Spot News — thevspotnews.com
 
-The Git-backed home of The V-Spot News media network. Astro static site, deployed on Netlify.
+The Git-backed home of V-Spot Media and its flagship publication, The V-Spot News. Astro static site, deployed on Netlify.
 
 - Live: https://thevspotnews.com
 - Netlify project: thevspotnews (site ID cea45ed6-12ff-4adb-ae22-b0e68b97110f)
 - Build: `npm run build` → publishes `dist/` (configured in netlify.toml)
 - Architecture: see ARCHITECTURE.md
 - Brand system: VSPOT-BRAND-BIBLE (see the vspot-network-brand Claude skill)
+
+## Public brand names
+
+- **V-Spot Media** is the network and publisher. Use it for the network directory, partner and contributor materials, and parent-brand credits.
+- **The V-Spot News** is the flagship publication at thevspotnews.com. Its newsletter is delivered through the existing Substack.
+- **Nearly News**, **The Struggle Bus** and **The Ostrich Report** are named programmes within the network. The **Commerce Library**, **Vinland** and **Ask The V-Spot** are destinations for published work and its sources.
+- **Vinny & Co Consulting** is the client services name. Its site entry points sit alongside speaking and bookings in the footer.
 
 ## Publishing news and episodes
 

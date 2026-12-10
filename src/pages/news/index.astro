@@ -2,9 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import { beats, dateLabel, news } from '../../data/editorial.js';
 
-const reading = {
-  marketplaces: { title: 'Everything You Think About Marketplaces Is… Almost Wrong', href: '/vinland/everything-you-think-about-marketplaces/' },
-  operations: { title: 'The small gains of AI with Gregor Kiddie', href: '/shows/episode/small-gains-of-ai-gregor-kiddie/' },
+const related = {
+  retail: { format: 'Analysis', title: 'The UK Retail Index: Data and Delusion', href: '/vinland/uk-retail-index-data-and-delusion/' },
+  marketplaces: { format: 'The Ostrich Report', title: 'The marketplace vs DTC ROI gap with Ernesto Rojas', href: '/shows/episode/marketplace-dtc-roi-ernesto-rojas/' },
+  ai: { format: 'The Ostrich Report', title: 'The ring’s name is Rufus, with Malte Karstan', href: '/shows/episode/amazon-rufus-malte-karstan/' },
+  regulation: { format: 'Analysis', title: 'International Growth is Sexy… Until the Tax Bill Arrives', href: '/vinland/international-growth-is-sexy/' },
+  operations: { format: 'The Struggle Bus', title: 'Anya Cheng on building Taelor', href: '/shows/episode/anya-cheng-building-taelor/' },
 };
 const latest = [...news].sort((a, b) => b.date.localeCompare(a.date));
 ---
@@ -13,7 +16,7 @@ const latest = [...news].sort((a, b) => b.date.localeCompare(a.date));
     <div class="edition">
       <header class="section-heading">
         <h1>Commerce news</h1>
-        <p>What changed, why it matters and where to read more.</p>
+        <p>What changed, why it matters and where to go deeper.</p>
       </header>
       {Object.entries(beats).map(([key, title]) => (
         <section id={key}>
@@ -26,10 +29,10 @@ const latest = [...news].sort((a, b) => b.date.localeCompare(a.date));
                 <p>{story.summary}</p>
               </article>
             ))}
-            {reading[key] && (
+            {related[key] && (
               <article class="card">
-                <p class="meta beat">From the library</p>
-                <h3><a href={reading[key].href}>{reading[key].title}</a></h3>
+                <p class="meta beat">{related[key].format}</p>
+                <h3><a href={related[key].href}>{related[key].title}</a></h3>
               </article>
             )}
           </div>

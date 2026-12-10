@@ -1,5 +1,6 @@
-# The V-Spot News
+# V-Spot Media
 
+- [V-Spot Media network](https://thevspotnews.com/network/): The publisher behind The V-Spot News, the shows, Commerce Library and Ask.
 - [Commerce news](https://thevspotnews.com/news/): Dated reporting and source links across retail, marketplaces, AI, trade and operations.
 - [Ask The V-Spot](https://thevspotnews.com/ask/): Search published answers, episode notes, guides and reporting.
 - [Shows and episodes](https://thevspotnews.com/shows/): Nearly News, The Struggle Bus and The Ostrich Report.
@@ -49,7 +50,7 @@
 - [AI, data & editorial policy](https://thevspotnews.com/ai-policy/): How the network uses AI, protects information and keeps people responsible for published work.
 
 ### Provenance declaration for /provenance/
-- Author, creator and copyright holder: Vinny O'Brien / The V Spot Network.
+- Author, creator and copyright holder: Vinny O'Brien / V-Spot Media.
 - Generative contributor: ChatGPT — page assembly and implementation assistance.
 - IPTC Digital Source Type: compositeSynthetic.
 - vspot:textProvenance: Written.

@@ -9,7 +9,7 @@
 nav.net { background: var(--paper); border-bottom: 1px solid var(--rule); font: 600 .92rem var(--body); text-transform: none; letter-spacing: 0; }
 nav.net .wrap { max-width: 1240px; align-items: center; flex-wrap: wrap; column-gap: clamp(12px, 3vw, 32px); row-gap: 10px; mask-image: none; -webkit-mask-image: none; }
 nav.net a, nav.net a.brand { color: var(--ink); }
-nav.net a:hover, nav.net a:focus-visible { color: var(--accent); }
+nav.net a:hover, nav.net a:focus-visible, nav.net a[aria-current] { color: var(--accent); }
 nav.net a:not(.brand)::before, nav.net a.brand::before { content: none; }
 nav.net a.brand { font: 700 1.15rem var(--serif); margin-right: auto; }
 nav.net .subscribe-link { border: 1px solid var(--accent); padding: 5px 10px; color: var(--accent); }
