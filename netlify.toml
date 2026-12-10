@@ -2,6 +2,9 @@
   command = "npm run build"
   publish = "dist"
 
+[functions."public-archive-mcp"]
+  included_files = ["dist/ask.json"]
+
 # Guest-scoped operations are handled by the existing production cockpit.
 [[redirects]]
   from = "/api/backstage"
