@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const formName = 'diagnostic-access';
+const appUrl = 'https://vinny-diagnostic-lab.vspotmedia-7865.chatgpt.site';
+---
+<Base title="Retail Ops Diagnostic | The V-Spot News" description="Request access to the Retail Ops Diagnostic and take home an editable decision brief, action plan or implementation handoff." showSignup={false}>
+  <main class="editorial">
+    <div class="edition">
+      <header class="section-heading">
+        <p class="grid-label">Tools for commerce operators</p>
+        <h1>Retail Ops Diagnostic</h1>
+        <p>Bring an operations problem. Leave with the next action, who should own it and how to check it worked.</p>
+      </header>
+
+      <div class="access-layout">
+        <section aria-labelledby="outputs">
+          <h2 class="section-title" id="outputs">What you can take home</h2>
+          <dl class="outputs">
+            <dt>Decision brief</dt>
+            <dd>What needs attention, the supporting evidence and the decision to make.</dd>
+            <dt>Action plan</dt>
+            <dd>Next actions, suggested owners, proposed timing and success measures.</dd>
+            <dt>Implementation handoff</dt>
+            <dd>What to test, what counts as a pass and when to review it.</dd>
+          </dl>
+          <p>Copy a document into Word or Google Docs, or download an editable RTF. The current lab uses sample findings and notes you enter during your session.</p>
+        </section>
+
+        <section class="card access-card" aria-labelledby="access-title">
+          <h2 id="access-title">Sign up for access</h2>
+          <p>Enter your email to request access. We review requests and email you if access is approved.</p>
+          <form name={formName} method="POST" action="/diagnostic/requested/" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value={formName} />
+            <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" /></label></p>
+            <label for="diagnostic-email">Email address</label>
+            <input id="diagnostic-email" name="diagnostic-email" type="email" autocomplete="email" required maxlength="254" aria-describedby="diagnostic-email-use" />
+            <button type="submit" class="button">Request access</button>
+            <p class="note" id="diagnostic-email-use">We use your email to respond to this request.</p>
+          </form>
+          <p class="existing"><a href={appUrl}>Already approved? Open the Diagnostic</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .access-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
+  .access-layout section { margin: 0; }
+  .access-layout p, .outputs dd { line-height: 1.65; }
+  .outputs { margin: 1.2rem 0 1.5rem; }
+  .outputs dt { font-weight: 600; margin-top: 1rem; }
+  .outputs dd { margin: .25rem 0 0; }
+  .access-card { border-top: 3px solid #e8272a; padding: clamp(20px, 4vw, 36px); }
+  .access-card h2 { margin-top: 0; }
+  .access-card form { display: grid; gap: .65rem; margin-top: 1.2rem; }
+  .access-card label { display: block; font-weight: 600; }
+  .access-card input[type="email"] { width: 100%; padding: .8rem; border: 1px solid currentColor; border-radius: 0; color: #1a1f3c; background: #fff; font: inherit; }
+  .access-card button { justify-self: start; }
+  .note { font-size: .9rem; margin: .25rem 0; }
+  .existing { margin-top: 1.15rem; }
+  @media (max-width: 720px) { .access-layout { grid-template-columns: 1fr; } }
+</style>
