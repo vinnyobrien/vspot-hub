@@ -1,0 +1,173 @@
+---
+const { stories } = Astro.props;
+---
+<retail-ticker class="ticker" role="region" aria-label="Retail headlines">
+  <span class="ticker-label" data-label>From the V-Spot</span>
+  <div class="ticker-window" data-window>
+    <ul class="ticker-items" data-items>
+      {stories.map((story) => (
+        <li><a href={`/news/${story.slug}/`}>{story.title}</a></li>
+      ))}
+    </ul>
+  </div>
+  <time class="ticker-time" data-updated hidden></time>
+  <button class="ticker-control" data-control type="button" hidden>Pause</button>
+</retail-ticker>
+<script>
+  class RetailTicker extends HTMLElement {
+    connectedCallback() {
+      const viewport = this.querySelector<HTMLElement>('[data-window]')!;
+      const items = this.querySelector<HTMLUListElement>('[data-items]')!;
+      const label = this.querySelector<HTMLElement>('[data-label]')!;
+      const updated = this.querySelector<HTMLTimeElement>('[data-updated]')!;
+      const button = this.querySelector<HTMLButtonElement>('[data-control]')!;
+      const originalItems = [...items.children].map((item) => item.cloneNode(true));
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      const listeners = new AbortController();
+      this.cleanup = () => listeners.abort();
+
+      let paused = motion.matches;
+      let signature = '';
+      let frame = 0;
+      let previousTime = 0;
+      let remainder = 0;
+      const syncButton = () => {
+        button.textContent = paused ? 'Play' : 'Pause';
+        button.setAttribute('aria-label', paused ? 'Play headline scroll' : 'Pause headline scroll');
+      };
+      const move = (time: number) => {
+        const elapsed = Math.min(time - (previousTime || time), 50);
+        previousTime = time;
+        if (!paused && !document.hidden && !viewport.matches(':hover, :focus-within')) {
+          const limit = viewport.scrollWidth - viewport.clientWidth;
+          if (limit > 0) {
+            remainder += elapsed * 0.035;
+            const pixels = Math.floor(remainder);
+            remainder -= pixels;
+            if (pixels) viewport.scrollLeft = viewport.scrollLeft >= limit - 1 ? 0 : viewport.scrollLeft + pixels;
+          }
+        }
+        frame = requestAnimationFrame(move);
+      };
+      const { signal } = listeners;
+      button.addEventListener('click', () => { paused = !paused; syncButton(); }, { signal });
+      viewport.addEventListener('pointerdown', () => { paused = true; syncButton(); }, { signal });
+      motion.addEventListener('change', () => { paused = motion.matches; syncButton(); }, { signal });
+      button.hidden = false;
+      syncButton();
+      frame = requestAnimationFrame(move);
+
+      const timeLabel = new Intl.DateTimeFormat('en-IE', {
+        timeZone: 'Europe/Dublin', day: 'numeric', month: 'short',
+        hour: '2-digit', minute: '2-digit', hour12: false,
+      });
+
+      const refresh = async () => {
+        try {
+          const response = await fetch('/api/retail-wire', { signal, redirect: 'error' });
+          if (!response.ok) return;
+          const wire = await response.json();
+          if (!Array.isArray(wire?.stories) || viewport.contains(document.activeElement)) return;
+          const entries: HTMLLIElement[] = [];
+          for (const story of wire.stories.slice(0, 8)) {
+            if (typeof story?.title !== 'string' || typeof story?.source !== 'string' || typeof story?.url !== 'string') continue;
+            let url: URL;
+            try { url = new URL(story.url); } catch { continue; }
+            if (url.protocol !== 'https:' || url.username || url.password) continue;
+            const item = document.createElement('li');
+            const source = document.createElement('span');
+            source.className = 'ticker-source';
+            source.textContent = story.source;
+            const link = document.createElement('a');
+            link.href = url.href;
+            link.textContent = story.title;
+            item.append(source, link);
+            entries.push(item);
+          }
+          const next = entries.map((item) => [item.textContent, item.querySelector('a')?.href]).flat().join('\u001f');
+          if (next !== signature) {
+            items.replaceChildren(...(entries.length ? entries : originalItems.map((item) => item.cloneNode(true))));
+            viewport.scrollLeft = 0;
+            signature = next;
+          }
+          label.textContent = entries.length ? 'Retail wire' : 'From the V-Spot';
+          const date = typeof wire.updatedAt === 'string' ? new Date(wire.updatedAt) : null;
+          updated.hidden = !entries.length || !date || Number.isNaN(date.getTime());
+          if (!updated.hidden && date) {
+            updated.dateTime = date.toISOString();
+            updated.textContent = timeLabel.format(date);
+            updated.title = 'Feed checked · Dublin time';
+          }
+        } catch {
+          // The in-house headlines remain readable when the wire is unavailable.
+        }
+      };
+      const interval = window.setInterval(() => { if (!document.hidden) void refresh(); }, 5 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) void refresh(); }, { signal });
+      void refresh();
+      signal.addEventListener('abort', () => {
+        clearInterval(interval);
+        cancelAnimationFrame(frame);
+      }, { once: true });
+    }
+
+    private cleanup?: () => void;
+
+    disconnectedCallback() {
+      this.cleanup?.();
+    }
+  }
+
+  customElements.define('retail-ticker', RetailTicker);
+</script>
+<style>
+  .ticker {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px 12px;
+    min-width: 0;
+    padding: 8px 12px;
+    background: var(--navy);
+    color: var(--paper);
+  }
+  .ticker-label {
+    padding: 4px 8px;
+    background: #ff7778;
+    color: #141727;
+    font: 700 .72rem var(--mono);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .ticker-window { overflow-x: auto; scrollbar-width: thin; }
+  .ticker-items {
+    display: flex;
+    gap: 22px;
+    width: max-content;
+    padding: 2px 6px;
+    margin: 0;
+    list-style: none;
+  }
+  .ticker-items li { display: flex; align-items: baseline; gap: 7px; }
+  .ticker a { color: inherit; text-decoration: none; line-height: 1.55; }
+  .ticker a:hover, .ticker a:focus-visible { text-decoration: underline; }
+  .ticker :global(.ticker-source) { color: #f0c797; font-size: .75rem; white-space: nowrap; }
+  .ticker-time { font: .68rem var(--mono); white-space: nowrap; color: #f0c797; }
+  .ticker-control {
+    border: 1px solid #ffffff62;
+    padding: 4px 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: .78rem;
+    cursor: pointer;
+  }
+  .ticker :is(a, button):focus-visible { outline: 2px solid #f0c797; outline-offset: 2px; }
+  .ticker [hidden] { display: none; }
+  @media (max-width: 680px) {
+    .ticker { grid-template-columns: auto minmax(0, 1fr) auto; gap: 5px 8px; }
+    .ticker-window { grid-row: 2; grid-column: 1 / -1; }
+    .ticker-time { grid-column: 2; justify-self: end; }
+    .ticker-control { grid-column: 3; }
+  }
+</style>

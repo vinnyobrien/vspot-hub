@@ -8,6 +8,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^4.16.0"
+    "@netlify/blobs": "^11.1.13",
+    "astro": "^4.16.0",
+    "fast-xml-parser": "^5.12.1"
   }
 }

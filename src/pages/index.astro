@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { collections, published } from '../data/publishing.js';
 import FrontShowCard from '../components/FrontShowCard.astro';
+import RetailTicker from '../components/RetailTicker.astro';
 import { libraryGuides } from '../data/library-guides.js';
 import MallrattsPane from '../components/MallrattsPane.astro';
 import { beats, dateLabel, episodes, news, shows } from '../data/editorial.js';
@@ -24,6 +25,7 @@ const studioArt = '/brand/hero-backlot.jpg';
           <p class="front-dek">Ecommerce, retail and AI with a cross-Atlantic squint.</p>
         </div>
       </header>
+      <RetailTicker stories={[lead, ...briefs]} />
       <nav class="beat-nav" aria-label="Coverage">
         {Object.entries(beats).map(([key, label]) => <a href={`/news/#${key}`}>{label}</a>)}
       </nav>
