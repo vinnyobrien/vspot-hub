@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { collections, published } from '../data/publishing.js';
+import FieldCorrespondents from '../components/FieldCorrespondents.astro';
 import FrontShowCard from '../components/FrontShowCard.astro';
 import { libraryGuides } from '../data/library-guides.js';
 import MallrattsPane from '../components/MallrattsPane.astro';
@@ -94,6 +95,7 @@ const studioArt = '/brand/hero-backlot.jpg';
           </article>
         ))}</div>
       </section>}
+      <FieldCorrespondents />
       <MallrattsPane />
       <section class="newsletter-banner" id="subscribe" aria-labelledby="newsletter-title">
         <div>

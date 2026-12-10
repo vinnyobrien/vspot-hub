@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import {correspondents} from '../data/correspondents.js';
+---
+<Base title="Field Correspondents | The V-Spot News" description="Meet the fictional V-Spot Media correspondents Murt Moriarty, Jimmy Vance and Reagan Doyle.">
+  <main class="editorial">
+    <div class="edition narrow">
+      <header class="section-heading">
+        <h1>Field Correspondents</h1>
+        <p>Three fictional correspondents. Each has a beat and a theory about why commerce works the way it does.</p>
+      </header>
+      {correspondents.map(({id,name,beat,bio,profile,intro}) => (
+        <section id={id} class="profile" aria-labelledby={`${id}-heading`}>
+          <p class="meta beat">{beat}</p>
+          <h2 class="section-title" id={`${id}-heading`}>{name}</h2>
+          <p>{bio}</p>
+          <p>{profile}</p>
+          {intro && (
+            <video controls playsinline preload="none" src={intro.src} poster={intro.poster} aria-label={`Meet ${name}`}>
+              {intro.captions && <track kind="captions" src={intro.captions} srclang="en" label="English" />}
+            </video>
+          )}
+        </section>
+      ))}
+    </div>
+  </main>
+</Base>
+<style>
+  .profile { border-top: 2px solid var(--ink); padding-top: 15px; scroll-margin-top: 20px; }
+  .profile h2 { margin: 4px 0 10px; }
+  .profile p { max-width: 64ch; margin-bottom: 8px; }
+  .profile video { display: block; width: min(100%, 360px); height: auto; margin-top: 16px; }
+</style>

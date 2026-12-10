@@ -1,0 +1,28 @@
+---
+import {correspondents} from '../data/correspondents.js';
+---
+<section class="field" aria-labelledby="field-heading">
+  <div class="section-top">
+    <h2 class="section-title" id="field-heading">Field Correspondents</h2>
+    <a href="/correspondents/">Meet the cast →</a>
+  </div>
+  <div class="cards">
+    {correspondents.map(({id,name,beat,bio}) => (
+      <article class="card">
+        <p class="meta beat">{beat}</p>
+        <h3><a href={`/correspondents/#${id}`}>{name}</a></h3>
+        <p>{bio}</p>
+      </article>
+    ))}
+  </div>
+  <p class="cast-note">Fictional correspondents from V-Spot Media.</p>
+</section>
+<style>
+  .field { padding: clamp(16px,3vw,30px); background: #171a2f; color: var(--paper); border-top: 4px solid var(--red); }
+  .field .section-top { padding-top: 0; border-top: 0; }
+  .field .card { border-top-color: #595774; }
+  .field .beat, .field a:hover { color: #ffbdb2; }
+  .field .card p:not(.meta), .cast-note { color: #e2dce4; }
+  .field a:focus-visible { outline-color: #ffdbab; }
+  .cast-note { font-size: .86rem; }
+</style>

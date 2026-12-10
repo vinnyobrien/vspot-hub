@@ -16,5 +16,6 @@ export const channels = [
   { title: 'Commerce Library', href: '/commerce-library/', description: 'Find essays, guides and analysis on the questions operators face.' },
   { title: 'Ask The V-Spot', href: '/ask/', description: 'Find published answers, original sources and people to learn from.' },
   { title: 'Newsletter', href: '/subscribe/', description: 'The week’s headlines and episodes, with the sat nav set to Tralee.' },
+  { title: 'Field Correspondents', href: '/correspondents/', description: 'Meet Murt, Jimmy and Reagan and see what each of them covers.' },
   { title: mallratts.title, href: mallratts.href, description: mallratts.description },
 ];
