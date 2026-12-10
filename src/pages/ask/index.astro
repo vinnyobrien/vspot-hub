@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const examples = [
+  'Does the digital euro limit what a customer can spend?',
+  'Should my business sell through a marketplace?',
+  'Who can explain retail technology to a wider audience?',
+  'How can I improve apparel recommendations?',
+];
+---
+<Base title="Ask The V-Spot | Sourced Ecommerce Answers" description="Find published answers, episode takeaways, guides, people and original sources across The V-Spot News.">
+  <main class="editorial">
+    <div class="edition narrow">
+      <header class="section-heading">
+        <h1>Ask The V-Spot</h1>
+        <p>Find practical answers and people to learn from across our reporting, episode notes, essays and guides. Every result points to its source.</p>
+      </header>
+      <form class="question-form" action="/ask/" method="get" role="search">
+        <label for="question">What do you want to understand?</label>
+        <div class="actions">
+          <input id="question" type="search" name="q" maxlength="200" required placeholder="Ask about ecommerce, retail or marketplaces" />
+          <button type="submit" class="button">Find answers</button>
+        </div>
+      </form>
+      <nav class="examples" aria-label="Example questions">
+        {examples.map((question) => <a href={`/ask/?q=${encodeURIComponent(question)}`}>{question}</a>)}
+      </nav>
+      <noscript><p>Search needs JavaScript. <a href="/commerce-library/">Browse the Commerce Library</a> for sourced answers.</p></noscript>
+      <p class="search-status" role="status" id="search-status"></p>
+      <div id="search-results"></div>
+      <p><a href="/commerce-library/">Browse the Commerce Library →</a></p>
+    </div>
+  </main>
+</Base>
+<script>
+  import { searchLibrary } from '../../data/search.js';
+
+  const field = document.querySelector<HTMLInputElement>('#question');
+  const output = document.querySelector('#search-results');
+  const status = document.querySelector('#search-status');
+  const question = new URLSearchParams(location.search).get('q')?.trim().slice(0, 200);
+
+  function element(tag: string, value: string) {
+    const node = document.createElement(tag);
+    node.textContent = value;
+    return node;
+  }
+
+  function link(label: string, href: string) {
+    const node = document.createElement('a');
+    node.href = href;
+    node.textContent = label;
+    return node;
+  }
+
+  if (question && field && output && status) {
+    field.value = question;
+    status.textContent = 'Searching the library…';
+    fetch('/ask.json')
+      .then((response) => {
+        if (!response.ok) throw new Error('Search index unavailable');
+        return response.json();
+      })
+      .then((entries) => {
+        const hits = searchLibrary(entries, question);
+        status.textContent = hits.length
+          ? `${hits.length} ${hits.length === 1 ? 'result' : 'results'} for “${question}”`
+          : `No published answer matched “${question}”. Try a shorter question, a topic or a guest’s name.`;
+
+        for (const entry of hits) {
+          const article = document.createElement('article');
+          article.className = 'card';
+          const meta = element('p', [entry.kind, entry.date].filter(Boolean).join(' · '));
+          meta.className = 'meta beat';
+          const title = document.createElement('h2');
+          title.append(link(entry.title, entry.href));
+          article.append(meta, title, element('p', entry.text));
+          if (entry.person) article.append(element('p', [entry.person, entry.role].filter(Boolean).join(' · ')));
+          if (entry.disclosure) article.append(element('p', entry.disclosure));
+
+          const sources = document.createElement('ul');
+          for (const source of entry.links) {
+            const item = document.createElement('li');
+            item.append(link(source.label, source.href));
+            sources.append(item);
+          }
+          if (sources.childElementCount) article.append(sources);
+          output.append(article);
+        }
+      })
+      .catch(() => { status.textContent = 'Ask is temporarily unavailable. Browse the Commerce Library below.'; });
+  }
+</script>
+<style>
+  .question-form label { display: block; font-weight: 600; margin-bottom: 5px; }
+  .question-form input { flex: 1; min-width: min(100%, 260px); width: 100%; padding: 9px 13px; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--quiet); }
+  .examples { display: flex; flex-wrap: wrap; gap: 7px; margin: 15px 0 25px; }
+  .examples a { border: 1px solid var(--rule); padding: 5px 9px; font-size: .92rem; }
+  .search-status:not(:empty) { font-weight: 600; margin-bottom: 15px; }
+  #search-results :global(ul) { padding-left: 1.2rem; margin-top: 8px; }
+  #search-results :global(a) { text-decoration: underline; }
+  #search-results:not(:empty) { margin-bottom: 18px; }
+</style>

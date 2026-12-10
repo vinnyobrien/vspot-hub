@@ -1,0 +1,35 @@
+---
+import { dateLabel } from '../data/editorial.js';
+const { show, episode } = Astro.props;
+const showHref = `/shows/${show.key}/`;
+const episodeHref = episode && `/shows/episode/${episode.slug}/`;
+---
+<article class="show-card">
+  <a href={showHref} class="show-heading"><img src={show.image} alt="" width="640" height="360" loading="lazy" decoding="async" /><span>{show.title}</span></a>
+  <div class="show-copy">
+    {episode ? <>
+      <p class="meta"><time datetime={episode.date}>{dateLabel(episode.date)}</time></p>
+      <h3><a href={episodeHref}>{episode.title}</a></h3>
+      <p>{episode.summary}</p>
+      {episode.audio && <audio controls preload="none" src={episode.audio} aria-label={`Listen to ${episode.title}`}></audio>}
+      <div class="show-links">
+        {(!episode.audio || show.key === 'nearly-news') && <a href={episode.source.href}>{episode.source.label} →</a>}
+        <a href={episodeHref}>Episode notes →</a>
+      </div>
+    </> : <p>{show.description}</p>}
+  </div>
+</article>
+<style>
+  .show-card { display: flex; flex-direction: column; min-width: 0; background: #101222; border: 1px solid #44445e; }
+  .show-heading { display: block; position: relative; font: 400 clamp(1.25rem, 2vw, 1.65rem) var(--display); text-decoration: none; }
+  .show-heading img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; height: auto; }
+  .show-heading span { display:block; padding: 8px 14px; background: #242542; color: #ffe1c1; }
+  .show-copy { display: flex; flex: 1; flex-direction: column; padding: 14px; }
+  .show-copy .meta { color: #e6b6a4; }
+  .show-copy h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); margin-block: 5px 8px; }
+  .show-copy h3 a { text-decoration: none; }
+  .show-copy h3 a:hover { text-decoration: underline; }
+  .show-copy p:not(.meta) { color: #e2dce4; font-size: .96rem; margin-bottom: 12px; }
+  .show-copy audio { width: 100%; min-width: 0; height: 38px; margin: auto 0 10px; }
+  .show-links { display: flex; gap: 7px 15px; flex-wrap: wrap; margin-top: auto; font-size: .88rem; color: #ffd2ae; }
+</style>

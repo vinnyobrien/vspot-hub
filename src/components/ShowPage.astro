@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { dateLabel, episodes } from '../data/editorial.js';
+
+const { show } = Astro.props;
+const selected = episodes.filter((episode) => episode.show === show.key).sort((a, b) => b.date.localeCompare(a.date));
+---
+<Base title={`${show.title} | The V-Spot News`} description={show.description}>
+  <main class="editorial">
+    <div class="edition">
+      <header class="section-heading">
+        <a class="back-link" href="/shows/">← Watch &amp; listen</a>
+        <h1>{show.title}</h1>
+        <p>{show.description}</p>
+      </header>
+      <section>
+        <div class="section-top"><h2 class="section-title">Selected episodes</h2></div>
+        <div class="cards">
+          {selected.map((episode) => (
+            <article class="card">
+              <p class="meta"><time datetime={episode.date}>{dateLabel(episode.date)}</time></p>
+              <h3><a href={`/shows/episode/${episode.slug}/`}>{episode.title}</a></h3>
+              <p>{episode.summary}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section>
+        <div class="section-top"><h2 class="section-title">Follow the show</h2></div>
+        <div class="actions">{show.links.map(({ href, label }) => <a href={href}>{label}</a>)}</div>
+      </section>
+    </div>
+  </main>
+</Base>

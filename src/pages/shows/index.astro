@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import { dateLabel, episodes, shows } from '../../data/editorial.js';
+
+const latest = [...episodes].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+const showNames = Object.fromEntries(shows.map((show) => [show.key, show.title]));
+---
+<Base title="Watch & Listen | V-Spot Media" description="Find the latest V-Spot Media episodes and browse Nearly News, The Struggle Bus and The Ostrich Report.">
+  <main class="editorial">
+    <div class="edition">
+      <header class="section-heading">
+        <h1>Watch &amp; listen</h1>
+        <div class="actions">
+          <a class="button" href="#latest">Latest episodes</a>
+          <a href="#shows">Browse shows</a>
+        </div>
+      </header>
+      <section id="latest" aria-labelledby="episode-heading">
+        <div class="section-top"><h2 class="section-title" id="episode-heading">Latest episodes</h2></div>
+        <div class="cards">
+          {latest.map((episode) => (
+            <article class="card">
+              <p class="meta"><a class="beat" href={`/shows/${episode.show}/`}>{showNames[episode.show]}</a> · <time datetime={episode.date}>{dateLabel(episode.date)}</time></p>
+              <h3><a href={`/shows/episode/${episode.slug}/`}>{episode.title}</a></h3>
+              <p>{episode.summary}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section id="shows" aria-labelledby="show-heading">
+        <div class="section-top"><h2 class="section-title" id="show-heading">Browse shows</h2></div>
+        <div class="cards">
+          {shows.map((show) => (
+            <article class="card">
+              <a href={`/shows/${show.key}/`}>
+                <img class="show-art" src={show.image} width="640" height="360" alt="" loading="lazy" />
+                <h3>{show.title}</h3>
+              </a>
+              <p>{show.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+</Base>

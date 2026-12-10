@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { regions } from '../../data/vinland.js';
 import bodies from '../../data/essay-bodies.json';
+import { libraryGuides as sections } from '../../data/library-guides.js';
 
 const articles = regions.flatMap((region) =>
   region.essays
@@ -10,38 +11,6 @@ const articles = regions.flatMap((region) =>
 );
 
 const bySlug = Object.fromEntries(articles.map((article) => [article.slug, article]));
-const sections = [
-  {
-    question: 'Should my business sell through a marketplace?',
-    answer: 'A marketplace can bring reach and demand, but it also changes the economics and the customer relationship. Start with the job you need the marketplace to do, then weigh the reach against margin, control and dependence.',
-    slugs: ['everything-you-think-about-marketplaces', 'not-all-marketplaces-are-equal', 'an-underestimated-icon'],
-  },
-  {
-    question: 'Does making commerce more efficient always make it better?',
-    answer: 'No. Removing unnecessary effort can help, but speed is not the same thing as value. Some friction helps people discover, compare and choose; the useful question is which friction serves the customer and which is just bad plumbing.',
-    slugs: ['the-seduction-of-efficiency', 'slowing-down-to-go-fast'],
-  },
-  {
-    question: 'What should be ready before a retailer bets on agentic commerce?',
-    answer: 'An agent still needs dependable products, prices, inventory, policies and systems to act on. The conversation can move to an AI interface; the operating work underneath does not disappear just because the shopper has outsourced the clicking.',
-    slugs: ['the-agentic-sunrise', 'llms-ate-the-search-bar', 'to-ai-cause-and-solution', 'arming-the-rebels'],
-  },
-  {
-    question: 'How should a retailer think about cross-border growth?',
-    answer: 'Treat each region as a market with its own platforms, logistics, rules and customer habits. A playbook that travels well from the US may still need a serious rewrite for the UK or EU.',
-    slugs: ['international-growth-is-sexy', 'my-united-states-of-whatever', 'woocommerce-shopify-lbd-of-the-eu', 'the-amazon-ireland-meet-cute'],
-  },
-  {
-    question: 'What do commerce numbers actually tell us?',
-    answer: 'A headline metric rarely explains the whole market. Read the underlying measure, its context and who benefits from the way it is framed before turning it into a strategy.',
-    slugs: ['uk-retail-index-data-and-delusion', 'what-does-238bn-buy-you', 'show-me-the-money'],
-  },
-  {
-    question: 'What does good commerce work look like for the people doing it?',
-    answer: 'The operating model is made of people as well as platforms. The unglamorous work, the judgment calls and the handoffs are part of the system—and often where the customer experience is won or lost.',
-    slugs: ['the-joy-of-putting-the-work-in', 'the-cost-of-caring', 'they-went-with-someone'],
-  },
-];
 const collectionJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -49,7 +18,7 @@ const collectionJsonLd = {
   url: 'https://thevspotnews.com/commerce-library/',
   description: 'Answers and original analysis on e-commerce, retail, marketplaces, agentic commerce and the people doing the work.',
   author: { '@type': 'Person', name: "Vinny O'Brien", url: 'https://thevspotnews.com/about/' },
-  publisher: { '@type': 'Organization', name: 'The V Spot Network', url: 'https://thevspotnews.com' },
+  publisher: { '@type': 'Organization', name: 'V-Spot Media', url: 'https://thevspotnews.com/network/' },
 };
 ---
 <Base title="E-commerce Answers & Analysis | The V Spot Commerce Library" description="Practical, independent answers on e-commerce, marketplaces, agentic commerce, cross-border growth and retail operations, drawn from The V Spot's original reporting and essays." type="CollectionPage">
@@ -57,8 +26,8 @@ const collectionJsonLd = {
     <header class="library-hero">
       <p class="kicker">The V Spot · Commerce Library</p>
       <h1>Commerce is messy.<br /><span>Good answers should say so.</span></h1>
-      <p class="library-lede">Independent answers and sharp analysis on the questions commerce teams are actually dealing with, drawn from the work of Vinny O'Brien and The V Spot Network.</p>
-      <p class="library-note">Operator experience, original essays and conversations from both sides of the Atlantic. No magic playbooks. A few useful maps.</p>
+      <p class="library-lede">Independent answers and sharp analysis on the questions commerce teams are actually dealing with, drawn from V-Spot Media’s reporting, conversations and essays.</p>
+      <p class="library-note"><a href="/ask/">Ask a question across the library →</a></p>
     </header>
 
     <nav class="library-index" aria-label="Commerce topics">
@@ -72,7 +41,6 @@ const collectionJsonLd = {
         const related = section.slugs.map((slug) => bySlug[slug]).filter(Boolean);
         return (
           <section class="topic" id={`topic-${index + 1}`}>
-            <p class="topic-label">Field note · {String(index + 1).padStart(2, '0')}</p>
             <h2>{section.question}</h2>
             <p class="answer">{section.answer}</p>
             <h3>Read the stories</h3>
@@ -92,7 +60,7 @@ const collectionJsonLd = {
     <section class="library-about">
       <h2>A living library, built from the work</h2>
       <p>New episodes, interviews and essays will add to these topics over time. Each link leads to the original story, so you can follow the argument back to its source.</p>
-      <p>For the weekly news, satire and conversations, visit <a href="/shows/nearly-news/">Nearly News</a>, <a href="/shows/ostrich-report/">The Ostrich Report</a> and <a href="/shows/struggle-bus/">The Struggle Bus</a>. To talk through a commerce challenge, <a href="/book/">book a conversation</a>.</p>
+      <p>For the weekly news, satire and conversations, visit <a href="/shows/nearly-news/">Nearly News</a>, <a href="/shows/ostrich-report/">The Ostrich Report</a> and <a href="/shows/struggle-bus/">The Struggle Bus</a>.</p>
     </section>
   </main>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionJsonLd)} />

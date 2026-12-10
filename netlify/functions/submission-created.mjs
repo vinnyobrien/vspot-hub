@@ -4,6 +4,9 @@
 
 export default async (req) => {
   const { payload } = await req.json();
+  if (payload?.form_name === "mallratts-launch" || payload?.data?.["launch-email"]) {
+    return new Response("recorded", { status: 200 });
+  }
   const email = payload?.data?.email;
   if (!email) return new Response("no email", { status: 400 });
 
@@ -30,7 +33,7 @@ export default async (req) => {
             <li><a href="https://thevspotnews.com/shows/struggle-bus/" style="color:#E8272A">The Struggle Bus</a>, honest operator conversations</li>
             <li><a href="https://www.youtube.com/@thevspotnews" style="color:#E8272A">The YouTube channel</a>, where the neon lives</li>
           </ul>
-          <p>Talk soon,<br/>Vinny<br/><span style="color:#A0A0A0;font-size:13px">The V Spot Network · Tralee, Ireland</span></p>
+          <p>Talk soon,<br/>Vinny<br/><span style="color:#A0A0A0;font-size:13px">V-Spot Media · Tralee, Ireland</span></p>
         </div>`
     })
   });

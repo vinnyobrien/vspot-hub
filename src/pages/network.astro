@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { channels, mediaBrand } from '../data/brand.js';
+---
+<Base title="V-Spot Media | The Commerce Media Network" description="V-Spot Media is the home of The V-Spot News, Nearly News, The Struggle Bus, The Ostrich Report and the Commerce Library." type="AboutPage">
+  <main class="editorial">
+    <div class="edition">
+      <header class="section-heading">
+        <h1>{mediaBrand.name}</h1>
+        <p>From Tralee, we cover the business of selling things and the people who make it work. There’s a news desk, three shows and, somehow, a shopping mall.</p>
+      </header>
+      <section aria-labelledby="channels">
+        <div class="section-top"><h2 class="section-title" id="channels">Explore the network</h2></div>
+        <div class="cards">
+          {channels.map(({ title, href, description }) => (
+            <article class="card">
+              <h3><a href={href}>{title}</a></h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section aria-labelledby="participate">
+        <div class="section-top"><h2 class="section-title" id="participate">Work with V-Spot Media</h2></div>
+        <div class="actions">
+          <a href="/contribute/">Pitch a story or show</a>
+          <a href="/sponsors/">Partner with the network</a>
+          <a href="/mission/">Read our editorial values</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</Base>

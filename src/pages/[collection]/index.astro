@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import {collections, published} from '../../data/publishing.js';
+import {dateLabel} from '../../data/editorial.js';
+
+export function getStaticPaths() {
+  return Object.keys(collections).map(collection => ({params: {collection}}));
+}
+const {collection} = Astro.params;
+const {title, description} = collections[collection];
+const items = published.filter(entry => entry.collection === collection);
+---
+<Base title={`${title} | The V-Spot News`} description={description} noindex={!items.length}>
+  <main class="editorial">
+    <div class="edition">
+      <header class="section-heading"><h1>{title}</h1><p>{description}</p></header>
+      {items.length ? <div class="cards">
+        {items.map(item => (
+          <article class="card">
+            <p class="meta"><time datetime={item.date}>{dateLabel(item.date)}</time></p>
+            <h2><a href={item.href}>{item.title}</a></h2>
+            <p>{item.summary}</p>
+          </article>
+        ))}
+      </div> : <p>The first edition is on its way. <a href="/">Back to The V-Spot News</a>.</p>}
+    </div>
+  </main>
+</Base>

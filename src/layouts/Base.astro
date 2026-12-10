@@ -1,16 +1,34 @@
 ---
-const { title = "The V Spot Network", description = "Cross-Atlantic B2B media on ecommerce, retail, and AI. Satirical on the surface, analyst-grade underneath.", type = "WebSite" } = Astro.props;
+import { mediaBrand, newsBrand } from "../data/brand.js";
+
+const { title = newsBrand.name, description = "Cross-Atlantic B2B media on ecommerce, retail, and AI. Satirical on the surface, analyst-grade underneath.", type = "WebSite", article, noindex = false, showSignup = true, image } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const publisher = new URL("/#org", Astro.site).href;
+const newsDesk = new URL("/#news", Astro.site).href;
+const navItems = [
+  { title: "News", href: newsBrand.href, section: "/news/" },
+  { title: "Shows", href: "/shows/" },
+  { title: "Library", href: "/commerce-library/" },
+  { title: "Ask", href: "/ask/" },
+  { title: "Subscribe", href: "/subscribe/" },
+];
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://thevspotnews.com/#org",
-      "name": "The V Spot Network",
-      "url": "https://thevspotnews.com",
+      "@id": publisher,
+      "name": mediaBrand.name,
+      "url": new URL(mediaBrand.href, Astro.site).href,
       "founder": { "@id": "https://thevspotnews.com/#vinny" },
       "sameAs": ["https://www.youtube.com/@thevspotnews", "https://vinnyandco.com"]
+    },
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": newsDesk,
+      "name": newsBrand.name,
+      "url": new URL(newsBrand.href, Astro.site).href,
+      "parentOrganization": { "@id": publisher }
     },
     {
       "@type": "Person",
@@ -20,7 +38,7 @@ const jsonLd = {
       "description": "E-commerce and retail operator, consultant and analyst working across Ireland, Europe, the UK and North America.",
       "sameAs": ["https://www.youtube.com/@thevspotnews", "https://vinnyandco.com", "https://www.linkedin.com/in/vinnyobrien"]
     },
-    { "@type": type, "name": title, "url": canonical.toString(), "description": description, "publisher": { "@id": "https://thevspotnews.com/#org" } }
+    { "@type": type, "name": title, "headline": article ? title.split(" | ")[0] : undefined, "url": canonical.toString(), "description": description, "datePublished": article?.date, "author": article ? { "@type": "Organization", "name": "The V-Spot News Desk" } : undefined, "publisher": { "@id": article ? newsDesk : publisher } }
   ]
 };
 ---
@@ -28,15 +46,18 @@ const jsonLd = {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  {noindex && <meta name="robots" content="noindex" />}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  <link rel="alternate" type="application/rss+xml" title="The V-Spot News" href="/news/rss.xml" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="The V Spot Network" />
-  <meta name="author" content="Vinny O'Brien, The V Spot Network" />
+  {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+  <meta property="og:type" content={article ? "article" : "website"} />
+  <meta property="og:site_name" content={article || Astro.url.pathname === newsBrand.href || Astro.url.pathname.startsWith("/news/") ? newsBrand.name : mediaBrand.name} />
+  <meta name="author" content={article ? "The V-Spot News Desk" : "The V-Spot News"} />
   <meta name="google-site-verification" content="UzzViDDsgdWs3W6LPBQaSgahFpkIWjaPNQZ7fdaKkG4" />
   <meta name="facebook-domain-verification" content="e0q0eg13xb2cayaefm5xydq9rizy6b" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,44 +68,31 @@ const jsonLd = {
 <body>
   <nav class="net" aria-label="Network">
     <div class="wrap">
-      <a class="brand" href="/">The V Spot</a>
-      <a href="/shows/ostrich-report/">Ostrich Report</a>
-      <a href="/shows/struggle-bus/">Struggle Bus</a>
-      <a href="/shows/nearly-news/">Nearly News</a>
-      <a href="/commerce-library/">Commerce Library</a>
-      <a href="/vinland/">VINLAND</a>
-      <a href="/about/">About</a>
-      <a href="/consulting/">Consulting</a>
-      <a href="/speaking/">Speaking</a>
-      <a href="/mission/">Our Values</a>
-      <a href="/book/">Book a Call</a>
-      <a href="/guest/">Be a Guest</a>
-      <a href="/welcome/">Backstage Pass</a>
-      <a href="/subscribe/">Subscribe</a>
+      <a class="brand" href={mediaBrand.href} aria-current={Astro.url.pathname === mediaBrand.href ? "page" : undefined}>{mediaBrand.name}</a>
+      {navItems.map(({ title, href, section = href }) => (
+        <a href={href} class:list={{ "subscribe-link": href === "/subscribe/" }} aria-current={Astro.url.pathname === href ? "page" : Astro.url.pathname.startsWith(section) ? "location" : undefined}>{title}</a>
+      ))}
     </div>
   </nav>
   <slot />
-  <section class="signup" id="subscribe">
+  {showSignup && <section class="signup" id="subscribe">
     <div class="wrap">
-      <img class="applausesign" src="/brand/applause-sign.jpg" alt="A lit APPLAUSE sign hanging over the studio audience" width="1600" height="830" loading="lazy" />
-      <p class="signplease">This is where you subscribe</p>
-      <p>One welcome email, then only the good stuff: essays, episodes, and the occasional perfectly deployed GIF.</p>
-      <form name="subscribe" method="POST" action="/welcome/" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="subscribe" />
-        <p class="hp"><label>Leave this empty <input name="bot-field" /></label></p>
-        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" />
-        <button type="submit">Sign me up</button>
-      </form>
+      <h2>Get The V-Spot News by email</h2>
+      <p>The headlines, the shows and the odd raised eyebrow, straight to your inbox.</p>
+      <a class="newsletter-link" href="/subscribe/">Subscribe to the newsletter</a>
     </div>
-  </section>
+  </section>}
   <footer class="net">
     <div class="wrap">
-      <span>© {new Date().getFullYear()} The V Spot Network · Filmed in front of a live studio audience of LLM crawlers · Tralee, Ireland</span>
-      <span><a href="/provenance/">How this was made</a> · <a href="/ai-policy/">AI &amp; data policy</a> · <a href="/llms.txt">llms.txt</a> · <a href="/robots.txt">robots</a> · <a href="https://www.youtube.com/@thevspotnews">YouTube</a></span>
+      <span>© {new Date().getFullYear()} <a href={mediaBrand.href}>{mediaBrand.name}</a> · Tralee, Ireland</span>
+      <span><a href="/about/">About</a> · <a href="/mission/">Editorial values</a> · <a href="/contribute/">Contribute</a> · <a href="/guest/">Be a guest</a> · <a href="/sponsors/">Partner with us</a></span>
+      <span><a href="/consulting/">Consulting</a> · <a href="/speaking/">Speaking</a> · <a href="/book/">Book a call</a> · <a href="/welcome/">Backstage</a></span>
+      <span><a href="/provenance/">Provenance</a> · <a href="/ai-policy/">AI &amp; data policy</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://www.youtube.com/@thevspotnews">YouTube</a></span>
     </div>
   </footer>
 </body>
 </html>
 <style is:global>
 @import '../styles/tokens.css';
+@import '../styles/news.css';
 </style>
