@@ -1,7 +1,7 @@
 ---
 import { mediaBrand, newsBrand } from "../data/brand.js";
 
-const { title = newsBrand.name, description = "Cross-Atlantic B2B media on ecommerce, retail, and AI. Satirical on the surface, analyst-grade underneath.", type = "WebSite", article } = Astro.props;
+const { title = newsBrand.name, description = "Cross-Atlantic B2B media on ecommerce, retail, and AI. Satirical on the surface, analyst-grade underneath.", type = "WebSite", article, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const publisher = new URL("/#org", Astro.site).href;
 const newsDesk = new URL("/#news", Astro.site).href;
@@ -46,6 +46,7 @@ const jsonLd = {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  {noindex && <meta name="robots" content="noindex" />}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
@@ -76,7 +77,7 @@ const jsonLd = {
   <section class="signup" id="subscribe">
     <div class="wrap">
       <h2>Get The V-Spot News by email</h2>
-      <p>Commerce news, new episodes and the best of the library, delivered through Substack.</p>
+      <p>The headlines, the shows and the odd raised eyebrow, straight to your inbox.</p>
       <a class="newsletter-link" href="/subscribe/">Subscribe to the newsletter</a>
     </div>
   </section>

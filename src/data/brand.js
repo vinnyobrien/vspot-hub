@@ -1,3 +1,5 @@
+import { mallratts } from './mallratts.js';
+
 export const mediaBrand = {
   name: 'V-Spot Media',
   href: '/network/',
@@ -13,5 +15,6 @@ export const channels = [
   { title: 'Shows', href: '/shows/', description: 'Watch or listen to Nearly News, The Struggle Bus and The Ostrich Report.' },
   { title: 'Commerce Library', href: '/commerce-library/', description: 'Find essays, guides and analysis on the questions operators face.' },
   { title: 'Ask The V-Spot', href: '/ask/', description: 'Find published answers, original sources and people to learn from.' },
-  { title: 'Newsletter', href: '/subscribe/', description: 'Get stories and episodes in your inbox through Substack.' },
+  { title: 'Newsletter', href: '/subscribe/', description: 'The week’s headlines and episodes, with the sat nav set to Tralee.' },
+  { title: mallratts.title, href: mallratts.href, description: mallratts.description },
 ];

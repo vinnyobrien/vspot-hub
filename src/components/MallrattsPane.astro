@@ -1,0 +1,23 @@
+---
+import { mallratts } from '../data/mallratts.js';
+---
+<section class="mall-pane" aria-labelledby="mall-heading">
+  <img src={mallratts.artwork} alt="" width="1600" height="900" loading="lazy" decoding="async" />
+  <div class="mall-copy">
+    <p class="meta">Fantasy retail game · Preview</p>
+    <h2 class="section-title" id="mall-heading">Mallratts</h2>
+    <p>{mallratts.description}</p>
+    <a class="button" href={mallratts.href}>Play preview or get launch news →</a>
+  </div>
+</section>
+<style>
+  .mall-pane { display: grid; grid-template-columns: 1.05fr 1fr; background: #191428; color: var(--paper); border: 1px solid #433250; }
+  .mall-pane img { align-self: stretch; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .mall-copy { padding: clamp(18px, 3.5vw, 36px); align-self: center; }
+  .mall-copy .meta { color: #ffce84; }
+  .mall-copy h2 { color: #ffa4da; margin-block: 4px 8px; }
+  .mall-copy .button { margin-top: 15px; background: var(--paper); color: #241735; }
+  .mall-copy .button:hover { background: #ffa4da; color: #241735; }
+  .mall-copy .button:focus-visible { outline-color: #ffce84; }
+  @media (max-width: 680px) { .mall-pane { grid-template-columns: 1fr; } }
+</style>

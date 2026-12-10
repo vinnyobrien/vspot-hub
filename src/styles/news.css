@@ -6,13 +6,13 @@
   --serif: Georgia, 'Times New Roman', serif;
 }
 
-nav.net { background: var(--paper); border-bottom: 1px solid var(--rule); font: 600 .92rem var(--body); text-transform: none; letter-spacing: 0; }
+nav.net { background: #101222; border-bottom: 1px solid #44445e; font: 600 .92rem var(--body); text-transform: none; letter-spacing: 0; }
 nav.net .wrap { max-width: 1240px; align-items: center; flex-wrap: wrap; column-gap: clamp(12px, 3vw, 32px); row-gap: 10px; mask-image: none; -webkit-mask-image: none; }
-nav.net a, nav.net a.brand { color: var(--ink); }
-nav.net a:hover, nav.net a:focus-visible, nav.net a[aria-current] { color: var(--accent); }
+nav.net a, nav.net a.brand { color: var(--paper); }
+nav.net a:hover, nav.net a:focus-visible, nav.net a[aria-current] { color: #ffadab; }
 nav.net a:not(.brand)::before, nav.net a.brand::before { content: none; }
-nav.net a.brand { font: 700 1.15rem var(--serif); margin-right: auto; }
-nav.net .subscribe-link { border: 1px solid var(--accent); padding: 5px 10px; color: var(--accent); }
+nav.net a.brand { font: 400 1.2rem var(--display); margin-right: auto; }
+nav.net .subscribe-link { border: 1px solid #ff7778; padding: 5px 10px; color: #ffadab; }
 .newsletter-link, .button { display: inline-block; background: var(--accent); color: #fff; padding: 10px 17px; font-weight: 600; text-decoration: none; border: 0; font-size: 1rem; line-height: 1.5; cursor: pointer; }
 .newsletter-link:hover, .button:hover { background: #8d1621; }
 .signup { padding: 45px 0; }

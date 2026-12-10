@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import { mallratts } from '../../data/mallratts.js';
+---
+<Base title="Mallratts | V-Spot Media" description="Play the Mallratts fantasy retail preview or sign up for the launch email.">
+  <main class="editorial">
+    <div class="edition">
+      <div class="game-intro">
+        <header class="section-heading">
+          <p class="meta beat">Fantasy retail game</p>
+          <h1>Mallratts</h1>
+          <p>Pick a retail category, make the calls and settle the week. The spreadsheet has opinions. So does the bank balance.</p>
+          <div class="actions">
+            <a class="button" href={mallratts.playUrl}>Play the preview</a>
+            <a href="#launch">Get the launch email</a>
+          </div>
+        </header>
+        <img src={mallratts.artwork} alt="Mallratts game artwork with a neon-lit shopping mall and the Start Your Empire screen" width="1600" height="900" decoding="async" />
+      </div>
+      <section id="launch" aria-labelledby="launch-title">
+        <div class="section-top"><h2 class="section-title" id="launch-title">Tell me when the mall opens</h2></div>
+        <form name={mallratts.formName} method="POST" action="/mallratts/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value={mallratts.formName} />
+          <p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" /></label></p>
+          <label for="launch-email">Email address</label>
+          <div class="actions">
+            <input id="launch-email" name="launch-email" type="email" autocomplete="email" required maxlength="254" aria-describedby="launch-use" />
+            <button type="submit" class="button">Send me the launch email</button>
+          </div>
+          <p class="form-use" id="launch-use">We’ll use your address to send the Mallratts launch email. <a href="/ai-policy/#mallratts-signups">How we handle signups</a>.</p>
+        </form>
+      </section>
+    </div>
+  </main>
+</Base>
+<style>
+  .game-intro { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(18px, 5vw, 56px); align-items: center; }
+  .section-heading { margin: 0; }
+  .game-intro img { border: 4px solid #191428; width: 100%; height: auto; }
+  .section-heading .actions, #launch { margin-top: 24px; }
+  form label { display: block; font-weight: 600; margin-bottom: 5px; }
+  #launch-email { border: 1px solid var(--quiet); font: inherit; background: #fff; padding: 8px 11px; width: min(100%, 340px); }
+  .form-use { color: var(--quiet); margin-top: 8px; font-size: .9rem; }
+  @media (max-width: 680px) { .game-intro { grid-template-columns: 1fr; } }
+</style>

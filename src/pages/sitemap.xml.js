@@ -3,7 +3,7 @@ import { episodes, news } from '../data/editorial.js';
 
 export function GET({ site }) {
   const routes = [
-    '/network/', '/news/', '/shows/', '/ask/', '/contribute/',
+    '/network/', '/mallratts/', '/news/', '/shows/', '/ask/', '/contribute/',
     ...news.map((entry) => `/news/${entry.slug}/`),
     ...episodes.map((entry) => `/shows/episode/${entry.slug}/`),
   ];

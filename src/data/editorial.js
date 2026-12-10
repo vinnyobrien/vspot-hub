@@ -74,12 +74,12 @@ export const shows = [
   },
   {
     key: 'struggle-bus', title: 'The Struggle Bus', image: '/brand/still-bus.jpg',
-    description: 'Candid conversations about the people, careers and hard calls behind ecommerce.',
+    description: 'The career stories people tell once the polished conference bio is out of the way.',
     links: [source('YouTube', 'https://www.youtube.com/@thevspotnews'), source('Apple Podcasts · V Spot feed', 'https://podcasts.apple.com/us/podcast/the-v-spot-ecommerce-nearly-news/id1708408932'), source('Spotify · V Spot feed', 'https://open.spotify.com/show/3uk88Ug2zb73cUBakkJetd')],
   },
   {
     key: 'ostrich-report', title: 'The Ostrich Report', image: '/brand/still-ostrich.jpg',
-    description: 'Global marketplaces, retail technology and commerce infrastructure with Vinny O’Brien and Hendrik Laubscher.',
+    description: 'Vinny O’Brien and Hendrik Laubscher on marketplaces, retail tech and whatever the industry has its head in the sand about this week.',
     links: [source('Apple Podcasts', 'https://podcasts.apple.com/gb/podcast/the-ostrich-report/id1852467196'), source('YouTube · V Spot channel', 'https://www.youtube.com/@thevspotnews')],
   },
 ];

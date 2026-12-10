@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { mallratts } from '../../data/mallratts.js';
+---
+<Base title="You’re on the Mallratts launch list | V-Spot Media" noindex>
+  <main class="editorial">
+    <div class="edition narrow">
+      <header class="section-heading">
+        <h1>You’re on the Mallratts launch list</h1>
+        <p>We’ll email you when the mall opens. You can play the preview now.</p>
+      </header>
+      <div class="actions">
+        <a class="button" href={mallratts.playUrl}>Play the preview</a>
+        <a href="/">Back to The V-Spot News</a>
+      </div>
+    </div>
+  </main>
+</Base>

@@ -4,6 +4,9 @@
 
 export default async (req) => {
   const { payload } = await req.json();
+  if (payload?.form_name === "mallratts-launch" || payload?.data?.["launch-email"]) {
+    return new Response("recorded", { status: 200 });
+  }
   const email = payload?.data?.email;
   if (!email) return new Response("no email", { status: 400 });
 
