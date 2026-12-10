@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { shows } from '../../data/editorial.js';
+---
+<Base title="Shows | The V-Spot News" description="Nearly News, The Struggle Bus and The Ostrich Report from The V-Spot News.">
+  <main class="editorial">
+    <div class="edition">
+      <header class="section-heading"><h1>Shows</h1></header>
+      <div class="cards">
+        {shows.map((show) => (
+          <article class="card">
+            <img class="show-art" src={show.image} width="640" height="360" alt="" />
+            <h2><a href={`/shows/${show.key}/`}>{show.title}</a></h2>
+            <p>{show.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </main>
+</Base>

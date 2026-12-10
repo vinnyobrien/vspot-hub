@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { beats, dateLabel, news } from '../../data/editorial.js';
+
+const reading = {
+  marketplaces: { title: 'Everything You Think About Marketplaces Is… Almost Wrong', href: '/vinland/everything-you-think-about-marketplaces/' },
+  operations: { title: 'The small gains of AI with Gregor Kiddie', href: '/shows/episode/small-gains-of-ai-gregor-kiddie/' },
+};
+const latest = [...news].sort((a, b) => b.date.localeCompare(a.date));
+---
+<Base title="Commerce News | The V-Spot News" description="Read the latest from The V-Spot News across retail, marketplaces, AI, regulation and commerce operations.">
+  <main class="editorial">
+    <div class="edition">
+      <header class="section-heading">
+        <h1>Commerce news</h1>
+        <p>What changed, why it matters and where to read more.</p>
+      </header>
+      {Object.entries(beats).map(([key, title]) => (
+        <section id={key}>
+          <div class="section-top"><h2 class="section-title">{title}</h2></div>
+          <div class="cards">
+            {latest.filter((story) => story.beat === key).map((story) => (
+              <article class="card">
+                <p class="meta"><time datetime={story.date}>{dateLabel(story.date)}</time></p>
+                <h3><a href={`/news/${story.slug}/`}>{story.title}</a></h3>
+                <p>{story.summary}</p>
+              </article>
+            ))}
+            {reading[key] && (
+              <article class="card">
+                <p class="meta beat">From the library</p>
+                <h3><a href={reading[key].href}>{reading[key].title}</a></h3>
+              </article>
+            )}
+          </div>
+        </section>
+      ))}
+    </div>
+  </main>
+</Base>

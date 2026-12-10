@@ -1,122 +1,102 @@
 ---
-import wire from '../data/wire.json';
 import Base from '../layouts/Base.astro';
-import Testimonial from '../components/Testimonial.astro';
-const shows = [
-  { href: '/shows/nearly-news/', name: 'Nearly News', time: 'Weekly · Video', accent: '#E8272A', desc: 'The ecommerce news round-up, seen through the eyes of a madman. Everything is true except the bits that are funnier.', status: 'On air', img: '/brand/still-nearlynews.jpg', alt: 'The Nearly News desk, on air' },
-  { href: '/shows/ostrich-report/', name: 'The Ostrich Report', time: 'Long-form · Editorial', accent: '#D2B48C', desc: 'Heads out of the sand. Deep essays on the infrastructure of commerce, with Hendrik Laubscher.', status: 'Publishing', img: '/brand/still-ostrich.jpg', alt: 'The Ostrich Report anchor at his desk' },
-  { href: '/shows/struggle-bus/', name: 'The Struggle Bus', time: 'Podcast · Operators', accent: '#D2B48C', desc: 'Real talk, real stories, real struggles. All aboard, mind the gap between plan and reality.', status: 'On air', img: '/brand/still-bus.jpg', alt: 'The Struggle Bus outside the stage door in the rain' },
-  { href: '/shows/saturday-satire/', name: 'Saturday Satire', time: 'Saturdays · Video', accent: '#ff4d6d', desc: 'The week in commerce, roasted gently over a red neon flame.', status: 'In development', img: '/brand/still-satire.jpg', alt: 'The Saturday Satire stage between shows' },
-  { href: '/shows/sunday-supplement/', name: 'The Sunday Supplement', time: 'Sundays · Guests', accent: '#D2B48C', desc: 'Guests and marketing minds. Balanced lighting, unbalanced opinions.', status: 'In development', img: '/brand/still-supplement.jpg', alt: 'The Sunday Supplement interview chairs' },
-  { href: '/vinland/', name: 'VINLAND', time: 'Always on · Essays', accent: '#A0A0A0', desc: 'The map of standalone editorial art-objects. Friction as Currency lives here.', status: 'Migrating in', img: '/brand/vinland-map.jpg', alt: 'A candlelit map of Kerry with a red pin on Tralee' },
-];
-const evergreen = [
-  '<b>BREAKING:</b> Retailer discovers customers had feelings all along, analysts stunned',
-  '<b>DEVELOPING:</b> EU announces regulation. Industry announces surprise. Nobody is surprised.',
-  '<b>MARKETS:</b> Q4 forecast revised upward after someone finally read the Q3 numbers',
-  '<b>TECH:</b> Agentic shopping bots now negotiating with each other, allegedly about us',
-  '<b>RETAIL:</b> Supply chain described as resilient by man visibly holding duct tape',
-  '<b>EXCLUSIVE:</b> Free shipping revealed to have never, at any point, been free',
-];
+import { beats, dateLabel, episodes, news, shows } from '../data/editorial.js';
 
-// Today's wire, written by the cockpit. Falls back to the evergreen lines above
-// when the file is stale, so the ticker never presents old news as breaking.
-const WIRE_MAX_AGE_DAYS = 3;
-const wireAge = wire && wire.date ? (Date.now() - new Date(wire.date).getTime()) / 86400000 : 999;
-const fresh = wireAge <= WIRE_MAX_AGE_DAYS && Array.isArray(wire.stories)
-  ? wire.stories.filter(s => s && s.tag && s.line).map(s => `<b>${s.tag}:</b> ${s.line}`)
-  : [];
-const headlines = fresh.length >= 3 ? fresh : evergreen;
-const reel = headlines.map(h => `<span>${h}</span>`).join('');
+const [lead, ...briefs] = [...news].sort((a, b) => b.date.localeCompare(a.date));
 ---
-<Base title="The V Spot Network — Ecommerce, Retail & AI, Cross-Atlantic" description="Late-night energy for the commerce industry: The Ostrich Report, The Struggle Bus, Nearly News, and Vinny O'Brien's essays on ecommerce, retail, and AI.">
-  <div class="ticker" aria-hidden="true">
-    <span class="live">ON AIR</span>
-    <div class="feed"><div class="reel" set:html={reel + reel} /></div>
-  </div>
-  <div class="bulbs" aria-hidden="true"></div>
-  <header class="masthead">
-    <div class="wrap">
-      <p class="eyebrow">Live from Tralee · It's...</p>
-      <h1 class="neon">THE V SPOT</h1>
-      <p class="withline">with Vinny O'Brien</p>
-      <p class="tagline">A V Spot Network Production</p>
-      <p class="sub">Ecommerce, retail, and AI with a cross-Atlantic squint. Satirical on the surface, analyst-grade underneath.</p>
-    </div>
-  </header>
-  <div class="bulbs" aria-hidden="true"></div>
-  <div class="herofilm">
-    <img src="/brand/hero-backlot.jpg" alt="V Spot Studios backlot at night: the theatre marquee, searchlights, and the blimp" width="2000" height="1125" fetchpriority="high" />
-    <div class="heroslate">V Spot Studios · Backlot, dusk<small>The blimp is non-negotiable</small></div>
-  </div>
-  </div>
-  <main class="wrap">
-    <p class="grid-label">Tonight's programming</p>
-    <div class="programming">
-      {shows.map(s => (
-        <a class="slot" href={s.href} style={`--accent:${s.accent}`}>
-          {s.img
-            ? <div class="art"><img src={s.img} alt={s.alt} loading="lazy" width="800" height="450" /></div>
-            : <div class="art empty">Coming soon</div>}
-          <div class="body">
-            <span class="time">{s.time}</span>
-            <h3>{s.name}</h3>
-            <p>{s.desc}</p>
-            <span class="status">{s.status}</span>
+<Base title="The V-Spot News | Ecommerce, Retail & Marketplaces" description="Independent commerce news, shows and practical answers on retail, marketplaces, AI, trade and ecommerce operations.">
+  <main class="editorial">
+    <div class="edition front">
+      <header class="front-header">
+        <h1>The V-Spot <span>News</span></h1>
+        <p>Independent news and analysis for the people who make commerce work.</p>
+      </header>
+      <nav class="beat-nav" aria-label="Coverage">
+        {Object.entries(beats).map(([key, label]) => <a href={`/news/#${key}`}>{label}</a>)}
+      </nav>
+
+      <section aria-labelledby="latest">
+        <div class="section-top">
+          <h2 class="section-title" id="latest">Latest news</h2>
+          <a href="/news/">All coverage →</a>
+        </div>
+        <div class="front-grid">
+          <article class="lead">
+            <p class="meta"><span class="beat">{beats[lead.beat]}</span> · <time datetime={lead.date}>{dateLabel(lead.date)}</time></p>
+            <h3><a href={`/news/${lead.slug}/`}>{lead.title}</a></h3>
+            <p class="lead-summary">{lead.summary}</p>
+            <a class="read-story" href={`/news/${lead.slug}/`} aria-label={`Read: ${lead.title}`}>Read the story →</a>
+          </article>
+          <div class="briefs">
+            {briefs.map((story) => (
+              <article class="card">
+                <p class="meta"><span class="beat">{beats[story.beat]}</span> · <time datetime={story.date}>{dateLabel(story.date)}</time></p>
+                <h3><a href={`/news/${story.slug}/`}>{story.title}</a></h3>
+                <p>{story.summary}</p>
+              </article>
+            ))}
           </div>
-        </a>
-      ))}
-    </div>
-    <p class="grid-label">The monologue</p>
-    <div class="monologue">
-      <div class="cue"><span class="cuetag">Cue card 01</span>Amazon says its new shopping agent knows what you want before you do. So does my mother, and she doesn't need a data centre in Virginia.</div>
-      <div class="cue"><span class="cuetag">Cue card 02</span>A retailer announced "frictionless returns" this week. The friction isn't gone, folks. It's just been promoted to work in the warehouse.</div>
-      <div class="cue"><span class="cuetag">Cue card 03</span>The EU fined a marketplace four hundred million euro on Tuesday. Or as the marketplace's finance team calls it, "Tuesday."</div>
-    </div>
-    <p class="grid-label">On location</p>
-    <div class="locations">
-      <div class="loc"><img src="/brand/loc-nyc.jpg" alt="New York skyline at night" loading="lazy" width="1024" height="656" /><div class="slate">New York · The Other Desk<small>Where half the stories happen</small></div></div>
-      <div class="loc"><img src="/brand/loc-kerry.jpg" alt="A winding road through the Kerry mountains at night" loading="lazy" width="753" height="276" /><div class="slate">County Kerry · The Commute<small>One road, no traffic, allegedly</small></div></div>
-      <div class="loc"><img src="/brand/loc-mic.jpg" alt="Vintage microphone graded in navy and brass" loading="lazy" width="959" height="1024" /><div class="slate">The Monologue Mic<small>Photo: RichardBowen, CC BY</small></div></div>
-    </div>
-    <p class="grid-label">Your host</p>
-    <div class="host">
-      <img src="/brand/vinny-nrf.jpg" alt="Vinny O'Brien speaking at NRF in New York" loading="lazy" width="733" height="1100" />
-      <div>
-        <h3>with Vinny O'Brien</h3>
-        <p>Fifteen-plus years in ecommerce operations and consulting, one foot in Tralee and one in New York, and a firm belief that technology should amplify empathy, not just remove friction. Some friction is the product. He will explain this at length whether you ask or not.</p>
-        <a class="cta" href="/about/">Meet the host</a>
-        <a class="cta" href="/consulting/">E-commerce AI &amp; operations projects</a>
-      </div>
-    </div>
-    <section class="commercial-spotlight" aria-labelledby="commercial-title">
-      <p class="grid-label">The commercial desk</p>
-      <div class="commercial-panel">
+        </div>
+      </section>
+
+      <section class="ask-promo" aria-labelledby="ask-title">
         <div>
-          <p class="commercial-kicker">2027 partnerships · Camp Tralee · NRF dinners · Speaking</p>
-          <h2 id="commercial-title">The lights are on. There’s room backstage.</h2>
-          <p>Support the shows, join us on location, bring a good question to a room full of operators, or book Vinny to speak. We’ll make the partnership useful—and keep the logo away from the punchline unless it earns its place.</p>
+          <h2 class="section-title" id="ask-title">Ask The V-Spot</h2>
+          <p>Find practical answers, source material and people worth hearing from.</p>
         </div>
-        <div class="commercial-actions">
-          <a class="commercial-button" href="/sponsors/">Explore partner opportunities</a>
-          <a class="commercial-secondary" href="/speaking/">Book Vinny to speak or host →</a>
+        <form action="/ask/" method="get" role="search">
+          <label for="front-question">Your commerce question</label>
+          <div class="actions">
+            <input id="front-question" name="q" type="search" placeholder="How should I choose a marketplace?" required maxlength="200" />
+            <button type="submit" class="button">Find answers</button>
+          </div>
+        </form>
+      </section>
+
+      <section aria-labelledby="shows">
+        <div class="section-top">
+          <h2 class="section-title" id="shows">From the shows</h2>
+          <a href="/shows/">Browse all shows →</a>
         </div>
-      </div>
-    </section>
-    <Testimonial />
-    <p class="grid-label">From the agency</p>
-    <div class="host">
-      <img src="/brand/murt.jpg" alt="Murt Moriarty, talent agent, on the phone at his cluttered desk" loading="lazy" width="1800" height="999" />
-      <div>
-        <h3>Murt Moriarty</h3>
-        <p>The kid's agent. Handles bookings, sponsorships, and two telephones simultaneously, with mixed results. Murt describes this website as "the deal of my career, which my client insists he built with a computer. Sure."</p>
-        <a class="cta" href="/book/">Book a call through Murt</a>
-      </div>
+        <div class="cards">
+          {shows.map((show) => {
+            const episode = episodes.filter((item) => item.show === show.key).sort((a, b) => b.date.localeCompare(a.date))[0];
+            return (
+              <article class="card">
+                <a href={`/shows/${show.key}/`} aria-label={show.title}><img class="show-art" src={show.image} alt="" width="640" height="360" loading="lazy" /></a>
+                <p class="meta beat"><a href={`/shows/${show.key}/`}>{show.title}</a></p>
+                <h3><a href={`/shows/episode/${episode.slug}/`}>{episode.title}</a></h3>
+                <p>{episode.summary}</p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+      <section class="section-top">
+        <h2 class="section-title">Commerce Library</h2>
+        <a href="/commerce-library/">Explore guides and analysis →</a>
+      </section>
     </div>
-    <p class="grid-label nowshowing">Now showing</p>
-    <div class="frame">
-      <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLl9ucTo9RN_eLVUcUt0zqVz-RSkcfV1d5" title="The V Spot Network on YouTube" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-    </div>
-    <div style="height:72px"></div>
   </main>
 </Base>
+<style>
+  .front-header { text-align: center; padding-bottom: 19px; }
+  .front-header h1 { font-size: clamp(3rem, 10.1vw, 8rem); margin-bottom: 9px; letter-spacing: -.065em; }
+  .front-header h1 span { color: var(--accent); }
+  .front-header p, .lead-summary, .ask-promo p { color: var(--quiet); }
+  .beat-nav { display: flex; flex-wrap: wrap; gap: 7px 24px; justify-content: center; border: solid var(--rule); border-width: 1px 0; padding: 12px 0; margin-bottom: 26px; }
+  .beat-nav a { font-size: .9rem; font-weight: 600; text-decoration: none; }
+  .front-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 26px; }
+  .lead { background: #eae3db; border-top: 4px solid var(--accent); padding: clamp(20px, 4.5vw, 54px); }
+  .lead h3 { font-size: clamp(2rem, 4.9vw, 4.15rem); margin: 12px 0 15px; }
+  .lead-summary { font-size: 1.12rem; max-width: 51ch; }
+  .read-story { display: inline-block; font-weight: 600; color: var(--accent); margin-top: 16px; }
+  .briefs .card:first-child { border-top: 0; padding-top: 0; }
+  .ask-promo { background: #eae3db; padding: 20px 24px; display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 12px 25px; }
+  .ask-promo form label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 5px; }
+  .ask-promo .actions { gap: 8px; }
+  .ask-promo input { flex: 1; min-width: min(100%, 205px); border: 1px solid var(--rule); font: inherit; background: #fff; color: var(--ink); padding: 8px 10px; }
+  @media (max-width: 680px) {
+    .front-grid, .ask-promo { grid-template-columns: 1fr; }
+  }
+</style>

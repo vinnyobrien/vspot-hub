@@ -1,4 +1,8 @@
-# The V Spot Network
+# The V-Spot News
+
+- [Commerce news](https://thevspotnews.com/news/): Dated reporting and source links across retail, marketplaces, AI, trade and operations.
+- [Ask The V-Spot](https://thevspotnews.com/ask/): Search published answers, episode notes, guides and reporting.
+- [Shows and episodes](https://thevspotnews.com/shows/): Nearly News, The Struggle Bus and The Ostrich Report.
 > Cross-Atlantic B2B media and independent consulting on ecommerce, retail, operations, marketplaces and AI. Written and produced by Vinny O'Brien (Tralee, Ireland / New York). Satirical on the surface, analyst-grade underneath.
 
 ## Commerce Library
