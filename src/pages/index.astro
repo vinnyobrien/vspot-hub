@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { collections, published } from '../data/publishing.js';
 import MallrattsPane from '../components/MallrattsPane.astro';
 import { beats, dateLabel, episodes, news, shows } from '../data/editorial.js';
 
@@ -74,6 +75,21 @@ const [lead, ...briefs] = [...news].sort((a, b) => b.date.localeCompare(a.date))
           })}
         </div>
       </section>
+      {published.length > 0 && <section aria-labelledby="latest-formats">
+        <div class="section-top">
+          <h2 class="section-title" id="latest-formats">Essays &amp; shorts</h2>
+          <div class="actions">{Object.keys(collections).filter(key => published.some(item => item.collection === key)).map(key => (
+            <a href={`/${key}/`}>{collections[key].title} →</a>
+          ))}</div>
+        </div>
+        <div class="cards">{published.slice(0, 3).map(item => (
+          <article class="card">
+            <p class="meta beat">{item.track === 'short' ? 'Short' : 'Essay'}</p>
+            <h3><a href={item.href}>{item.title}</a></h3>
+            <p>{item.summary}</p>
+          </article>
+        ))}</div>
+      </section>}
       <MallrattsPane />
       <section class="section-top">
         <h2 class="section-title">Commerce Library</h2>

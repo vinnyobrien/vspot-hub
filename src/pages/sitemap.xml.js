@@ -1,8 +1,10 @@
 import previousSitemap from '../data/sitemap.xml?raw';
+import { published } from '../data/publishing.js';
 import { episodes, news } from '../data/editorial.js';
 
 export function GET({ site }) {
   const routes = [
+    ...new Set(published.flatMap(item => [`/${item.collection}/`, item.href])),
     '/network/', '/mallratts/', '/news/', '/shows/', '/ask/', '/contribute/',
     ...news.map((entry) => `/news/${entry.slug}/`),
     ...episodes.map((entry) => `/shows/episode/${entry.slug}/`),

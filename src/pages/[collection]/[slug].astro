@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import {collections, published} from '../../data/publishing.js';
+import {dateLabel} from '../../data/editorial.js';
+
+export function getStaticPaths() {
+  return published.map(entry => ({params: {collection: entry.collection, slug: entry.slug}, props: {entry}}));
+}
+const {entry} = Astro.props;
+const player = entry.player;
+---
+<Base title={`${entry.title} | The V-Spot News`} description={entry.summary} type={player ? 'WebPage' : 'Article'}>
+  <main class="editorial">
+    <article class="edition narrow">
+      <header class="section-heading">
+        <a class="back-link" href={`/${entry.collection}/`}>← {collections[entry.collection].title}</a>
+        <p class="meta">{entry.byline} · <time datetime={entry.date}>{dateLabel(entry.date)}</time></p>
+        <h1>{entry.title}</h1>
+        <p>{entry.summary}</p>
+      </header>
+      <div class="article-body">
+        {player?.type === 'embed' && <iframe class="short-player" title={entry.title} src={player.src} loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>}
+        {player?.type === 'video' && <video class="short-player" src={player.src} controls playsinline preload="metadata" aria-label={entry.title}></video>}
+        {entry.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+        {entry.links.length > 0 && <><h2>Also published on</h2><ul>
+          {entry.links.map(({label,href}) => <li><a href={href}>{label}</a></li>)}
+        </ul></>}
+      </div>
+    </article>
+  </main>
+</Base>
+<style>
+  .short-player { display:block; width:min(100%, 350px); aspect-ratio:9/16; border:0; margin-bottom:22px; background:#101222; }
+</style>
