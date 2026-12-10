@@ -50,6 +50,16 @@ test('initializes, lists read-only tools, searches and retrieves a cited excerpt
   assert.ok(coverage.structuredContent.coverage.substackLinkOnly > 0);
   assert.ok(coverage.structuredContent.coverage.entriesWithText > 100);
 
+  const archiveLookup = await client.callTool({
+    name: 'search',
+    arguments: { query: '7 challenges for retail media' },
+  });
+  const historical = archiveLookup.structuredContent.results.find(({ title }) => title.endsWith('[archive listing only]'));
+  assert.ok(historical, 'A direct title lookup should surface historical listings without body text');
+  const listing = await client.callTool({ name: 'fetch', arguments: { id: historical.id } });
+  assert.match(listing.structuredContent.metadata.scope, /^Link only/);
+  assert.equal(listing.structuredContent.metadata.operatorQuestions, undefined);
+
   const empty = await client.callTool({ name: 'search', arguments: { query: 'qzunrelatedtestterm' } });
   assert.deepEqual(empty.structuredContent.results, []);
   const missing = await client.callTool({ name: 'fetch', arguments: { id: '000000000000000000000000' } });

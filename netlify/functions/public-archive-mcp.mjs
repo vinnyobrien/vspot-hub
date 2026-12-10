@@ -87,7 +87,10 @@ function createServer() {
     const { documents } = await getCatalog();
     const results = [...documents.values()].map(({ result, heading, keywords, body, intents, evidence }) => {
       const lexical = queryTerms.reduce((score, term) => score + (heading.has(term) ? 6 : keywords.has(term) ? 3 : body.has(term) ? 1 : 0), 0);
-      if (!evidence) return { result, score: lexical ? lexical / (queryTerms.length || 1) / 3 : 0 };
+      if (!evidence) {
+        const titleLookup = queryTerms.length >= 4 && queryTerms.every((term) => heading.has(term));
+        return { result, score: titleLookup ? lexical : lexical / (queryTerms.length || 1) / 3 };
+      }
       const intentMatches = Math.max(0, ...intents.map((intent) => queryTerms.filter((term) => intent.has(term)).length));
       return { result, score: lexical + (intentMatches >= 2 ? Math.min(intentMatches, 7) * 2 : 0) };
     }).filter(({ score }) => score > 0)
