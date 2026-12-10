@@ -9,6 +9,12 @@
   status = 200
   force = true
 
+[[redirects]]
+  from = "/api/backstage-applications"
+  to = "https://vspot-cockpit-vco.netlify.app/api/backstage-applications"
+  status = 200
+  force = true
+
 [[headers]]
   for = "/backstage/*"
   [headers.values]
