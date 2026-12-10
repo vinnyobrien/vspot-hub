@@ -15,7 +15,7 @@ test('initializes, lists read-only tools, searches and retrieves a cited excerpt
   await client.connect(transport);
 
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map(({ name }) => name), ['search', 'fetch']);
+  assert.deepEqual(tools.map(({ name }) => name), ['search', 'fetch', 'archive_coverage']);
   assert.ok(tools.every(({ annotations }) => annotations.readOnlyHint));
 
   const matches = await client.callTool({ name: 'search', arguments: { query: 'TACoS ROAS ACoS' } });
@@ -28,6 +28,27 @@ test('initializes, lists read-only tools, searches and retrieves a cited excerpt
   assert.equal(item.structuredContent.url, first.url);
   assert.ok(item.structuredContent.text);
   assert.equal(item.structuredContent.metadata.kind, 'Transcript excerpt');
+
+  const questions = await client.callTool({
+    name: 'search',
+    arguments: { query: 'How do I measure marketplace profitability beyond ad spend?' },
+  });
+  const result = questions.structuredContent.results[0];
+  const evidence = await client.callTool({ name: 'fetch', arguments: { id: result.id } });
+  assert.ok(evidence.structuredContent.metadata.operatorQuestions
+    .includes('How do I measure marketplace profitability beyond ad spend?'));
+
+  const substack = await client.callTool({
+    name: 'search',
+    arguments: { query: 'Arthur Miller Death of a Salesman Agentic Commerce Awards' },
+  });
+  const essay = substack.structuredContent.results.find(({ url }) => url.startsWith('https://www.vinnyandco.com/p/'));
+  assert.ok(essay);
+  const post = await client.callTool({ name: 'fetch', arguments: { id: essay.id } });
+  assert.equal(post.structuredContent.metadata.scope, 'Public feed text');
+  const coverage = await client.callTool({ name: 'archive_coverage', arguments: {} });
+  assert.ok(coverage.structuredContent.coverage.substackLinkOnly > 0);
+  assert.ok(coverage.structuredContent.coverage.entriesWithText > 100);
 
   const empty = await client.callTool({ name: 'search', arguments: { query: 'qzunrelatedtestterm' } });
   assert.deepEqual(empty.structuredContent.results, []);
