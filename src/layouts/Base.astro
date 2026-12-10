@@ -1,7 +1,7 @@
 ---
 import { mediaBrand, newsBrand } from "../data/brand.js";
 
-const { title = newsBrand.name, description = "Cross-Atlantic B2B media on ecommerce, retail, and AI. Satirical on the surface, analyst-grade underneath.", type = "WebSite", article, noindex = false } = Astro.props;
+const { title = newsBrand.name, description = "Cross-Atlantic B2B media on ecommerce, retail, and AI. Satirical on the surface, analyst-grade underneath.", type = "WebSite", article, noindex = false, showSignup = true, image } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const publisher = new URL("/#org", Astro.site).href;
 const newsDesk = new URL("/#news", Astro.site).href;
@@ -54,6 +54,7 @@ const jsonLd = {
   <link rel="alternate" type="application/rss+xml" title="The V-Spot News" href="/news/rss.xml" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
+  {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
   <meta property="og:type" content={article ? "article" : "website"} />
   <meta property="og:site_name" content={article || Astro.url.pathname === newsBrand.href || Astro.url.pathname.startsWith("/news/") ? newsBrand.name : mediaBrand.name} />
   <meta name="author" content={article ? "The V-Spot News Desk" : "The V-Spot News"} />
@@ -74,13 +75,13 @@ const jsonLd = {
     </div>
   </nav>
   <slot />
-  <section class="signup" id="subscribe">
+  {showSignup && <section class="signup" id="subscribe">
     <div class="wrap">
       <h2>Get The V-Spot News by email</h2>
       <p>The headlines, the shows and the odd raised eyebrow, straight to your inbox.</p>
       <a class="newsletter-link" href="/subscribe/">Subscribe to the newsletter</a>
     </div>
-  </section>
+  </section>}
   <footer class="net">
     <div class="wrap">
       <span>© {new Date().getFullYear()} <a href={mediaBrand.href}>{mediaBrand.name}</a> · Tralee, Ireland</span>

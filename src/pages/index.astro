@@ -1,18 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
 import { collections, published } from '../data/publishing.js';
+import FrontShowCard from '../components/FrontShowCard.astro';
+import { libraryGuides } from '../data/library-guides.js';
 import MallrattsPane from '../components/MallrattsPane.astro';
 import { beats, dateLabel, episodes, news, shows } from '../data/editorial.js';
 
-const [lead, ...briefs] = [...news].sort((a, b) => b.date.localeCompare(a.date));
+const [lead, ...briefs] = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+const lineup = shows.map((show) => ({
+  show,
+  episode: episodes.filter((item) => item.show === show.key).sort((a, b) => b.date.localeCompare(a.date))[0],
+}));
+const studioArt = '/brand/hero-backlot.jpg';
 ---
-<Base title="The V-Spot News | Ecommerce, Retail & Marketplaces" description="Independent commerce news, shows and practical answers on retail, marketplaces, AI, trade and ecommerce operations.">
+<Base title="The V-Spot News | Ecommerce, Retail & Marketplaces" description="Independent commerce news, shows and practical answers on retail, marketplaces, AI, trade and ecommerce operations." showSignup={false} image={studioArt}>
   <main class="editorial">
     <div class="edition front">
       <header class="front-header">
-        <p class="from-tralee">From Tralee</p>
-        <h1>The V-Spot <span>News</span></h1>
-        <p class="front-dek">Ecommerce, retail and AI with a cross-Atlantic squint.</p>
+        <img class="studio-art" src={studioArt} alt="" width="2000" height="1125" fetchpriority="high" />
+        <div class="masthead-copy">
+          <p class="from-tralee">From Tralee</p>
+          <h1>The V-Spot <span>News</span></h1>
+          <p class="front-dek">Ecommerce, retail and AI with a cross-Atlantic squint.</p>
+        </div>
       </header>
       <nav class="beat-nav" aria-label="Coverage">
         {Object.entries(beats).map(([key, label]) => <a href={`/news/#${key}`}>{label}</a>)}
@@ -42,37 +52,31 @@ const [lead, ...briefs] = [...news].sort((a, b) => b.date.localeCompare(a.date))
         </div>
       </section>
 
-      <section class="ask-promo" aria-labelledby="ask-title">
-        <div>
-          <h2 class="section-title" id="ask-title">Ask The V-Spot</h2>
-          <p>Find the episode, guide or source behind the answer.</p>
-        </div>
-        <form action="/ask/" method="get" role="search">
-          <label for="front-question">Your commerce question</label>
-          <div class="actions">
-            <input id="front-question" name="q" type="search" placeholder="How should I choose a marketplace?" required maxlength="200" />
-            <button type="submit" class="button">Find answers</button>
-          </div>
-        </form>
-      </section>
-
       <section class="studio-shows" aria-labelledby="shows">
         <div class="section-top">
           <h2 class="section-title" id="shows">On the V-Spot</h2>
           <a href="/shows/">Watch &amp; listen →</a>
         </div>
         <div class="cards">
-          {shows.map((show) => {
-            const episode = episodes.filter((item) => item.show === show.key).sort((a, b) => b.date.localeCompare(a.date))[0];
-            return (
-              <article class="card">
-                <a href={`/shows/${show.key}/`} aria-label={show.title}><img class="show-art" src={show.image} alt="" width="640" height="360" loading="lazy" /></a>
-                <p class="meta beat"><a href={`/shows/${show.key}/`}>{show.title}</a></p>
-                <h3><a href={`/shows/episode/${episode.slug}/`}>{episode.title}</a></h3>
-                <p>{episode.summary}</p>
-              </article>
-            );
-          })}
+          {lineup.map(({ show, episode }) => <FrontShowCard show={show} episode={episode} />)}
+        </div>
+      </section>
+      <section class="reference-desk" aria-labelledby="ask-title">
+        <div class="ask-promo">
+          <h2 class="section-title" id="ask-title">Ask The V-Spot</h2>
+          <p>Find the episode, guide or source behind the answer.</p>
+          <form action="/ask/" method="get" role="search">
+            <label for="front-question">Your commerce question</label>
+            <div class="actions">
+              <input id="front-question" name="q" type="search" placeholder="How should I choose a marketplace?" required maxlength="200" />
+              <button type="submit" class="button">Find answers</button>
+            </div>
+          </form>
+        </div>
+        <div class="library-promo">
+          <h2 class="section-title">Commerce Library</h2>
+          <ul>{[0, 2, 3].map(index => <li><a href={`/commerce-library/#topic-${index + 1}`}>{libraryGuides[index].question}</a></li>)}</ul>
+          <a class="library-all" href="/commerce-library/">Browse the library →</a>
         </div>
       </section>
       {published.length > 0 && <section aria-labelledby="latest-formats">
@@ -91,9 +95,12 @@ const [lead, ...briefs] = [...news].sort((a, b) => b.date.localeCompare(a.date))
         ))}</div>
       </section>}
       <MallrattsPane />
-      <section class="section-top">
-        <h2 class="section-title">Commerce Library</h2>
-        <a href="/commerce-library/">Explore guides and analysis →</a>
+      <section class="newsletter-banner" id="subscribe" aria-labelledby="newsletter-title">
+        <div>
+          <h2 class="section-title" id="newsletter-title">The V-Spot in your inbox</h2>
+          <p>The headlines, the shows and the odd raised eyebrow.</p>
+        </div>
+        <a class="button" href="/subscribe/">Get the newsletter →</a>
       </section>
     </div>
   </main>
@@ -101,13 +108,32 @@ const [lead, ...briefs] = [...news].sort((a, b) => b.date.localeCompare(a.date))
 <style>
   .front { padding-top: 21px; }
   .front-header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: 225px;
     padding: clamp(24px, 4vw, 45px);
     border-bottom: 4px solid var(--red);
     color: var(--paper);
-    background:
-      linear-gradient(90deg, #121528 8%, rgba(19, 20, 38, .96) 34%, rgba(20, 20, 40, .52) 100%),
-      url('/brand/bg-curtain.jpg') right center / cover,
-      var(--navy);
+    background: #121528;
+  }
+  .studio-art {
+    position: absolute;
+    z-index: -2;
+    inset: 0 0 0 auto;
+    width: 58%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 59%;
+  }
+  .front-header::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(90deg, #121528 37%, rgba(18, 21, 40, .9) 47%, rgba(18, 21, 40, .56) 65%, rgba(18, 21, 40, .1) 100%);
   }
   .front-header .from-tralee {
     color: #f0c797;
@@ -117,7 +143,7 @@ const [lead, ...briefs] = [...news].sort((a, b) => b.date.localeCompare(a.date))
   }
   .front-header h1 {
     font-family: var(--display);
-    font-size: clamp(2.55rem, 7.2vw, 6.7rem);
+    font-size: clamp(2.55rem, 6.5vw, 5.85rem);
     font-weight: 400;
     letter-spacing: -.025em;
     margin: 4px 0 8px;
@@ -133,7 +159,12 @@ const [lead, ...briefs] = [...news].sort((a, b) => b.date.localeCompare(a.date))
   .lead-summary { font-size: 1.12rem; max-width: 51ch; }
   .read-story { display: inline-block; font-weight: 600; color: var(--accent); margin-top: 16px; }
   .briefs .card:first-child { border-top: 0; padding-top: 0; }
-  .ask-promo { background: #eae3db; padding: 20px 24px; display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 12px 25px; }
+  .reference-desk { display: grid; grid-template-columns: 1.06fr 1fr; gap: 1px; border: 1px solid var(--rule); background: var(--rule); }
+  .ask-promo, .library-promo { background: #ede6dd; padding: clamp(17px, 2.8vw, 32px); }
+  .library-promo { background: #f7f3eb; }
+  .library-promo ul { padding-left: 1.15em; margin: 8px 0 10px; }
+  .library-all { font-weight: 600; }
+  .ask-promo form { margin-top: 12px; }
   .ask-promo form label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 5px; }
   .ask-promo .actions { gap: 8px; }
   .ask-promo input { flex: 1; min-width: min(100%, 205px); border: 1px solid var(--rule); font: inherit; background: #fff; color: var(--ink); padding: 8px 10px; }
@@ -144,11 +175,13 @@ const [lead, ...briefs] = [...news].sort((a, b) => b.date.localeCompare(a.date))
     padding: clamp(16px, 2.8vw, 32px);
   }
   .studio-shows .section-top { padding-top: 0; border-top: 0; }
-  .studio-shows .card { border-top-color: #5b627e; }
-  .studio-shows .card p:not(.meta) { color: #e2dce4; }
-  .studio-shows .beat, .studio-shows a:hover { color: #ffadab; }
+  .studio-shows a:hover { color: #ffadab; }
   .studio-shows a:focus-visible { outline-color: #f0c797; }
+  .newsletter-banner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 20px; padding: clamp(18px, 3.2vw, 34px); border-block: 1px solid var(--rule); background: #eae3db; }
   @media (max-width: 680px) {
-    .front-grid, .ask-promo { grid-template-columns: 1fr; }
+    .front-grid, .reference-desk { grid-template-columns: 1fr; }
+    .front-header { min-height: 165px; }
+    .studio-art { width: 100%; }
+    .front-header::before { background: linear-gradient(90deg, #121528f5 1%, #121528de 62%, #12152891 100%); }
   }
 </style>
