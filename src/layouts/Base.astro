@@ -1,5 +1,6 @@
 ---
 import { mediaBrand, newsBrand } from "../data/brand.js";
+import SocialRail from "../components/SocialRail.astro";
 
 const { title = newsBrand.name, description = "Cross-Atlantic B2B media on ecommerce, retail, and AI. Satirical on the surface, analyst-grade underneath.", type = "WebSite", article, noindex = false, showSignup = true, image } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -74,6 +75,7 @@ const jsonLd = {
       ))}
     </div>
   </nav>
+  <SocialRail />
   <slot />
   {showSignup && <section class="signup" id="subscribe">
     <div class="wrap">
