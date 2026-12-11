@@ -1,4 +1,21 @@
 (() => {
+  const requestForm = document.querySelector("form[data-request-kind]");
+  if (requestForm) {
+    requestForm.addEventListener("submit", () => {
+      const kind = requestForm.dataset.requestKind;
+      const data = {};
+      new FormData(requestForm).forEach((value, key) => {
+        if (key !== "form-name" && key !== "bot-field" && typeof value === "string" && value.trim()) data[key] = value.trim();
+      });
+      try {
+        sessionStorage.setItem("vspot:request-pass:" + kind, JSON.stringify(data));
+      } catch {
+        // The form still submits if browser storage is unavailable.
+      }
+    });
+    return;
+  }
+
   const params = new URLSearchParams(window.location.search);
   const kind = params.get("type");
   const config = {
