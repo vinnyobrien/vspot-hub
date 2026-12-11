@@ -23,7 +23,7 @@ import Base from '../../layouts/Base.astro';
           <div class="hero-partner">
             <span class="partner-caption">MEDIA PARTNER</span>
             <a class="imrg-lockup" href="https://www.imrg.org/" target="_blank" rel="noopener noreferrer" aria-label="IMRG, the show's media partner">
-              <img class="imrg-logo" src="https://www.imrg.org/wp-content/uploads/Site-logo.png" alt="IMRG" />
+              <span class="imrg-wordmark" aria-hidden="true"><span class="imrg-green">i</span><span>mr</span><span class="imrg-green">g</span></span>
               <span class="imrg-description">UK eCommerce Association</span>
             </a>
           </div>
@@ -117,12 +117,10 @@ import Base from '../../layouts/Base.astro';
 .event-stamps span:first-child { border-color:var(--red); color:#ff9a9c; }
 .event-hero h1 { margin:0; color:var(--paper); font:clamp(3.1rem,6.8vw,5.9rem)/.87 var(--display); letter-spacing:-.025em; text-shadow:0 3px 20px #000; }
 .event-hero h1 em { color:#ff7778; font-style:normal; text-shadow:0 0 22px #e8272a77; }
-.event-headline { margin:17px 0 8px; color:var(--paper); font:clamp(1.1rem,1.9vw,1.55rem)/1.13 var(--display); }
+.event-headline { margin:20px 0 8px; color:var(--paper); font:clamp(1.25rem,2.1vw,1.8rem)/1.12 var(--display); }
 .event-headline span { color:#ff9a9c; }
 .event-tagline { margin:13px 0 5px; color:var(--tan); font:clamp(1.12rem,2vw,1.55rem)/1.3 var(--display); }
 .event-tagline span { color:#ff7778; }
-.event-headline { margin:20px 0 8px; color:var(--paper); font:clamp(1.25rem,2.1vw,1.8rem)/1.12 var(--display); }
-.event-headline span { color:#ff9a9c; }
 .event-intro { max-width:620px; margin:12px 0 0; color:#e3e1e4; font-size:1.02rem; line-height:1.55; }
 .event-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:21px; }
 .button { display:inline-block; padding:12px 15px; border:1px solid var(--tan); color:var(--paper); text-decoration:none; font:700 .68rem/1.35 var(--mono); letter-spacing:.035em; text-transform:uppercase; }
@@ -132,7 +130,8 @@ import Base from '../../layouts/Base.astro';
 .hero-partner { display:flex; align-items:center; gap:13px; margin-top:25px; padding:12px 14px; width:max-content; max-width:100%; border-left:3px solid #a8cf3a; background:#f7f6f1; }
 .partner-caption { color:#555366; font-size:.55rem; white-space:nowrap; }
 .imrg-lockup { display:flex; align-items:center; gap:9px; color:#333; text-decoration:none; }
-.imrg-logo { display:block; width:70px; max-height:38px; object-fit:contain; }
+.imrg-wordmark { display:inline-flex; align-items:baseline; color:#48235f; font:700 1.65rem/.9 var(--body); letter-spacing:-.09em; }
+.imrg-green { color:#81bb27; }
 .imrg-description { color:#565663; font:600 .58rem/1.2 var(--mono); letter-spacing:.03em; text-transform:uppercase; max-width:105px; }
 .host-screen { align-self:center; margin:0; padding:10px; border:1px solid #ddbd86; background:#080a13; box-shadow:0 16px 46px #0009,0 0 0 5px #0a0a0a88; transform:rotate(1deg); }
 .host-screen::before { content:""; position:absolute; inset:5px; border:1px solid #f3f1ec38; pointer-events:none; }
