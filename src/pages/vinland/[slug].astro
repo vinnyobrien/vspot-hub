@@ -39,7 +39,7 @@ const siblings = region.essays.filter(e => e.slug !== essay.slug);
       <div class="essay-meta"><span>{essay.status}</span><span>AN ESSAY FROM TRALEE</span></div>
     </header>
 
-    {essay.editionUrl && (
+    {essay.editionUrl && hasBody && (
       <section class="edition-callout" aria-label="Illustrated essay edition" style={'--essay-accent:' + regionAccent}>
         <div><p class="callout-kicker">A VSpot Editions presentation</p><h2>{essay.title}, in its own world</h2><p>The illustrated edition brings this essay to life with a design built around its subject. Its keynote angle is ready to travel into the room, too.</p></div>
         <a href={essay.editionUrl}>Open the illustrated edition <span aria-hidden="true">↗</span></a>
