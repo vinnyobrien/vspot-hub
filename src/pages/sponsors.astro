@@ -63,6 +63,36 @@ import Base from '../layouts/Base.astro';
       </div>
     </section>
 
+    <section class="partner-enquiry" id="partner-enquiry">
+      <p class="kicker">The partner application · your backstage pass</p>
+      <h2>Tell us what you have in mind.</h2>
+      <p>Share the basics and we’ll make a private backstage pass showing what you sent. It’s a first conversation, not a commitment or a rate-card trapdoor.</p>
+      <form class="partner-form" name="partner-enquiry" method="POST" action="/backstage/request/?type=partner" data-netlify="true" netlify-honeypot="bot-field" data-request-kind="partner">
+        <input type="hidden" name="form-name" value="partner-enquiry" />
+        <p class="hp"><label>Leave this empty <input name="bot-field" /></label></p>
+        <div class="form-grid">
+          <label>Your name<input type="text" name="name" autocomplete="name" required /></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+          <label>Company<input type="text" name="company" autocomplete="organization" /></label>
+          <label>What are you interested in?
+            <select name="opportunity" required>
+              <option value="">Choose an option</option>
+              <option>Show sponsorship</option>
+              <option>Editorial or campaign partnership</option>
+              <option>Camp Tralee</option>
+              <option>NRF dinner or live event</option>
+              <option>2027 programme</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label class="wide">What would you like the partnership to do?<textarea name="goal" rows="3" placeholder="Audience, challenge, or the useful outcome you have in mind." required></textarea></label>
+          <label>Timing<input type="text" name="timing" placeholder="A date, quarter, or ‘let’s talk’" /></label>
+          <label>Anything else we should know?<textarea name="notes" rows="3" placeholder="Optional"></textarea></label>
+        </div>
+        <button class="button primary" type="submit">Create my backstage pass →</button>
+      </form>
+    </section>
+
     <section class="closing">
       <p class="kicker">A note from the desk</p>
       <h2>Make it useful. Make it memorable. Let it sound like us.</h2>
@@ -73,6 +103,7 @@ import Base from '../layouts/Base.astro';
       </div>
     </section>
   </main>
+  <script src="/backstage/request.js" is:inline></script>
 </Base>
 <style>
 .commercial { padding-top: 54px; padding-bottom: 72px; }
@@ -96,8 +127,19 @@ h2 { font: 2.2rem/1.15 var(--display); color: var(--paper); margin: 0 0 24px; }
 .card .text-link { color: #ff8a8c; margin-top: auto; padding-top: 20px; text-decoration: none; font-weight: 600; }
 .card .text-link:hover,.card .text-link:focus-visible { text-decoration: underline; }
 .card-red { border-color: var(--red); background: linear-gradient(145deg,#281725,#12172d 70%); }
+.partner-enquiry { margin-top: 72px; padding: 32px; border: 1px solid #343a58; background: #12172d; }
+.partner-enquiry > p:not(.kicker) { max-width: 700px; color: #d0d1da; }
+.partner-enquiry h2 { margin: 10px 0; }
+.partner-form { margin-top: 26px; }
+.form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.partner-form label { display: flex; flex-direction: column; gap: 7px; color: #e6e2dc; font-size: .86rem; }
+.partner-form input, .partner-form select, .partner-form textarea { width: 100%; padding: 12px; border: 1px solid #4b5069; border-radius: 0; background: #0d1124; color: var(--paper); font: inherit; }
+.partner-form textarea { resize: vertical; }
+.partner-form .wide { grid-column: 1 / -1; }
+.partner-form .button { margin-top: 20px; cursor: pointer; }
+.hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
 .closing { margin-top: 72px; padding: 32px; border-top: 2px solid var(--red); background: #10152b; }
 .closing h2 { max-width: 700px; margin-top: 12px; }
 .closing > p:not(.kicker) { max-width: 700px; color: #d0d1da; }
-@media(max-width:600px) { .hero h1 { font-size: 3rem; } .closing { padding: 24px; } }
+@media(max-width:600px) { .hero h1 { font-size: 3rem; } .closing, .partner-enquiry { padding: 24px; } .form-grid { grid-template-columns: 1fr; } .partner-form .wide { grid-column: auto; } }
 </style>

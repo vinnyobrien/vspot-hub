@@ -17,7 +17,8 @@ import Base from '../layouts/Base.astro';
     <p class="muted" style="max-width:640px">One: you apply below. Two: Murt loses the application, then finds it, this is part of the process. Three: Vinny reads your story and comes back within a few days. Four: you get a recording slot, prep notes, and directions to the corridor.</p>
 
     <p class="grid-label">The application</p>
-    <form class="bookform" name="guest-booking" method="POST" action="/welcome/" data-netlify="true" netlify-honeypot="bot-field">
+    <p class="muted" style="max-width:640px">After you apply, you’ll see a backstage pass with the details you sent, so you can check your brief before we get back to you.</p>
+    <form class="bookform" name="guest-booking" method="POST" action="/backstage/request/?type=guest" data-netlify="true" netlify-honeypot="bot-field" data-request-kind="guest">
       <input type="hidden" name="form-name" value="guest-booking" />
       <p class="hp"><label>Leave this empty <input name="bot-field" /></label></p>
       <label>Your name<input type="text" name="name" required /></label>
@@ -38,4 +39,5 @@ import Base from '../layouts/Base.astro';
     <p class="muted" style="margin-top:28px; font-size:.85rem; color:#5a6084">Security is handled by Murt, who will ask for ID and then compliment your headshot.</p>
     <div style="height:48px"></div>
   </main>
+  <script src="/backstage/request.js" is:inline></script>
 </Base>
