@@ -63,8 +63,9 @@ const destinations = [
     };
     const normalize = () => {
       if (!cycleWidth) return;
-      while (viewport.scrollLeft < cycleWidth * 0.5) viewport.scrollLeft += cycleWidth;
-      while (viewport.scrollLeft > cycleWidth * 1.5) viewport.scrollLeft -= cycleWidth;
+      if (!Number.isFinite(cycleWidth) || cycleWidth <= 0) return;
+      if (viewport.scrollLeft < cycleWidth * 0.5) viewport.scrollLeft += cycleWidth;
+      else if (viewport.scrollLeft > cycleWidth * 1.5) viewport.scrollLeft -= cycleWidth;
     };
     let frame = 0;
     viewport.addEventListener('scroll', () => {
@@ -138,7 +139,6 @@ const destinations = [
   scrollbar-width: none;
   overscroll-behavior-inline: contain;
   scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
 }
 .rail-viewport::-webkit-scrollbar { display: none; }
