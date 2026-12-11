@@ -4,15 +4,76 @@ import VinlandMap from '../components/VinlandMap.astro';
 import { regions } from '../data/vinland.js';
 const essayCount = regions.reduce((sum, region) => sum + region.essays.length, 0);
 ---
-<Base title="VINLAND — V-Spot Media" description="The charted archive of Vinny O'Brien: essays on commerce, marketplaces, technology, people and power. Choose a territory or plot a course through the ideas." type="CollectionPage">
-  <main class="wrap page">
-    <p class="kicker">Territory of ideas · Chart room</p>
-    <h1>VINLAND</h1>
-    <p class="vinland-intro">A chart of ideas from Tralee. {essayCount} essays across eight territories. Pick a landfall to explore a subject, or plot a course and follow the argument across the map.</p>
+<Base title="VINLAND — V-Spot Media" description="The long-read archive of Vinny O’Brien: individually linked essays on commerce, marketplaces, technology, people and power. Explore the chart or browse every essay." type="CollectionPage">
+  <main class="wrap page vinland-index">
+    <header class="vinland-hero">
+      <p class="kicker">The long reads · Chart room</p>
+      <h1>VINLAND</h1>
+      <p class="vinland-intro">A chart of ideas from Tralee. {essayCount} essays across eight territories, each with its own permanent page. Start with a region on the map or browse directly to a title.</p>
+      <div class="vinland-actions">
+        <a class="browse-link" href="#essay-directory">Browse every essay ↓</a>
+        <span>{regions.length} territories · {essayCount} individual links</span>
+      </div>
+    </header>
+
     <VinlandMap regions={regions} />
-    <div style="height:48px"></div>
+
+    <section class="essay-directory" id="essay-directory" aria-labelledby="directory-title">
+      <div class="directory-heading">
+        <p class="kicker">The long-read library</p>
+        <h2 id="directory-title">Every essay has its own landfall.</h2>
+        <p>Pick a title and go straight to its VINLAND page. Each territory has its own colour; each essay keeps its own address.</p>
+      </div>
+      {regions.map((region, regionIndex) => (
+        <section class="region-shelf" style={'--region-accent:' + region.accent} aria-labelledby={'region-' + regionIndex}>
+          <header class="region-heading">
+            <span class="region-index">TERRITORY {String(regionIndex + 1).padStart(2, '0')} · {region.essays.length} ESSAYS</span>
+            <h3 id={'region-' + regionIndex}>{region.name}</h3>
+            <p>{region.line}</p>
+          </header>
+          <div class="essay-grid">
+            {region.essays.map((essay, essayIndex) => (
+              <a class="essay-card" href={'/vinland/' + essay.slug + '/'} aria-label={'Read ' + essay.title + ' in ' + region.name}>
+                <span class="essay-card-top"><span>ESSAY {String(essayIndex + 1).padStart(2, '0')}</span><span class="essay-status">{essay.status}</span></span>
+                <h4>{essay.title}</h4>
+                <p>{essay.teaser}</p>
+                <span class="essay-card-cta">Read this essay <b aria-hidden="true">↗</b></span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </section>
   </main>
 </Base>
 <style>
-  .vinland-intro { max-width:68ch; color:#c9cdd8; font-size:1.08rem; line-height:1.65; }
+.vinland-index { padding-top:54px; padding-bottom:84px; }
+.vinland-hero { position:relative; max-width:860px; padding:24px 0 32px; }
+.vinland-hero h1 { margin:8px 0 10px; font:clamp(3.6rem,9vw,7.2rem)/.9 var(--display); letter-spacing:.06em; color:#F3F1EC; text-shadow:0 0 26px #D2B48C35; }
+.vinland-intro { max-width:68ch; color:#c9cdd8; font-size:1.08rem; line-height:1.65; }
+.vinland-actions { display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-top:20px; }
+.vinland-actions span { color:#8a8f9c; font: .62rem var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+.browse-link { display:inline-block; padding:10px 14px; border:1px solid #D2B48C; color:#D2B48C; font:700 .7rem var(--mono); letter-spacing:.08em; text-decoration:none; text-transform:uppercase; }
+.browse-link:hover,.browse-link:focus-visible { color:#0A0A0A; background:#D2B48C; outline:none; }
+.essay-directory { margin:70px 0 0; scroll-margin-top:30px; }
+.directory-heading { max-width:760px; margin-bottom:28px; }
+.directory-heading h2 { margin:8px 0 10px; color:#F3F1EC; font:clamp(2rem,4vw,3.2rem)/1.05 var(--display); }
+.directory-heading > p:last-child { color:#aeb1c5; max-width:66ch; }
+.region-shelf { --region-accent:#D2B48C; margin:34px 0 0; padding:22px 0 0; border-top:1px solid color-mix(in srgb,var(--region-accent) 48%,transparent); }
+.region-heading { display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:5px 16px; margin-bottom:16px; }
+.region-index { color:var(--region-accent); font:700 .62rem var(--mono); letter-spacing:.15em; white-space:nowrap; }
+.region-heading h3 { margin:0; color:#F3F1EC; font:clamp(1.35rem,2.4vw,2rem)/1.1 var(--display); }
+.region-heading p { grid-column:2; margin:0; color:#9095a9; font-size:.84rem; }
+.essay-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; }
+.essay-card { min-height:220px; display:flex; flex-direction:column; padding:17px 18px 15px; border:1px solid #303650; border-top:2px solid var(--region-accent); color:#F3F1EC; background:linear-gradient(145deg,#151a33,#0d1122); text-decoration:none; transition:transform .18s ease,border-color .18s ease,background .18s ease; }
+.essay-card:hover,.essay-card:focus-visible { transform:translateY(-3px); border-color:var(--region-accent); background:linear-gradient(145deg,#1d2341,#101528); outline:none; }
+.essay-card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; color:var(--region-accent); font:700 .56rem/1.35 var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+.essay-status { color:#9298aa; text-align:right; font-size:.49rem; letter-spacing:.04em; }
+.essay-card h4 { margin:17px 0 8px; font:1.25rem/1.14 var(--display); }
+.essay-card p { margin:0 0 16px; color:#aeb1c5; font-size:.81rem; line-height:1.48; }
+.essay-card-cta { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:12px; border-top:1px solid #2a3048; color:var(--region-accent); font:700 .62rem var(--mono); letter-spacing:.09em; text-transform:uppercase; }
+.essay-card-cta b { font-size:1rem; }
+@media(max-width:850px) { .essay-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:580px) { .vinland-index { padding-top:36px; } .essay-directory { margin-top:48px; } .essay-grid { grid-template-columns:1fr; } .region-heading { grid-template-columns:1fr; gap:5px; } .region-heading p { grid-column:auto; } .region-index { white-space:normal; } .essay-card { min-height:0; } }
+@media(prefers-reduced-motion:reduce) { .essay-card { transition:none; } }
 </style>
