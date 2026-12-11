@@ -28,6 +28,15 @@ const studioArt = '/brand/hero-backlot.jpg';
         {Object.entries(beats).map(([key, label]) => <a href={`/news/#${key}`}>{label}</a>)}
       </nav>
 
+      <a class="event-promo" href="/shows/have-i-got-ecomm-news-for-you/" aria-label="Have I Got Ecomm News For You? Coming to London in 2027, accepting sponsors">
+        <div>
+          <p class="event-promo-kicker">Coming 2027 · Central London · Live &amp; in person</p>
+          <h2>Have I Got Ecomm News For You?</h2>
+          <p>Ten live shows. Two teams. The stories everyone’s talking about. <strong>Sponsors now welcome.</strong></p>
+        </div>
+        <span class="event-promo-cta">Meet the show <b aria-hidden="true">→</b></span>
+      </a>
+
       <section aria-labelledby="latest">
         <div class="section-top">
           <h2 class="section-title" id="latest">Latest news</h2>
@@ -155,6 +164,14 @@ const studioArt = '/brand/hero-backlot.jpg';
   .front-header h1 span { color: #ff7778; text-shadow: 0 0 18px #e8272a70; }
   .front-header .front-dek { color: #f4e6d6; font-size: clamp(1rem, 1.8vw, 1.23rem); }
   .lead-summary, .ask-promo p { color: var(--quiet); }
+  .event-promo { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 20px 0 28px; padding: clamp(18px, 3vw, 30px); border: 1px solid #5a3b4d; border-left: 5px solid var(--red); color: var(--paper); text-decoration: none; background: radial-gradient(ellipse at 86% 20%, #5a2738 0, #241a32 38%, #111427 82%); }
+  .event-promo:hover, .event-promo:focus-visible { outline: 2px solid var(--tan); outline-offset: 3px; }
+  .event-promo-kicker { margin: 0 0 7px; color: var(--tan); font: 700 .66rem var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+  .event-promo h2 { margin: 0; font: clamp(1.7rem, 3.8vw, 2.8rem)/1.05 var(--display); }
+  .event-promo p:not(.event-promo-kicker) { margin: 8px 0 0; color: #d0d1da; }
+  .event-promo strong { color: #ff9a9c; }
+  .event-promo-cta { flex: 0 0 auto; color: #ff9a9c; font: 700 .68rem var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+  .event-promo-cta b { margin-left: 6px; font-size: 1rem; }
   .beat-nav { display: flex; flex-wrap: wrap; gap: 7px 24px; justify-content: center; border: solid var(--rule); border-width: 1px 0; padding: 12px 0; margin-bottom: 26px; }
   .beat-nav a { font-size: .9rem; font-weight: 600; text-decoration: none; }
   .front-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 26px; }
@@ -189,6 +206,7 @@ const studioArt = '/brand/hero-backlot.jpg';
   .newsletter-banner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 20px; padding: clamp(18px, 3.2vw, 34px); border-block: 1px solid var(--rule); background: #eae3db; }
   @media (max-width: 680px) {
     .front-grid, .reference-desk, .green-room { grid-template-columns: minmax(0, 1fr); }
+    .event-promo { align-items: flex-start; flex-direction: column; }
     .front-header { min-height: 165px; }
     .studio-art { width: 100%; }
     .front-header::before { background: linear-gradient(90deg, #121528f5 1%, #121528de 62%, #12152891 100%); }
