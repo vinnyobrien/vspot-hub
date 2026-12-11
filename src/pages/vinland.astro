@@ -16,6 +16,47 @@ const essayCount = regions.reduce((sum, region) => sum + region.essays.length, 0
       </div>
     </header>
 
+    <section class="featured-editions" id="featured-editions" aria-labelledby="featured-editions-title">
+      <div class="featured-editions-head">
+        <div>
+          <p class="kicker">VINLAND · Illustrated editions</p>
+          <h2 id="featured-editions-title">Four essays. Four rooms to walk into.</h2>
+          <p>Each edition has its own visual world and keynote territory. Open the essay, or use its talk angle as the start of a conversation.</p>
+        </div>
+        <a class="keynote-link" href="/book/">Talks &amp; keynotes ↗</a>
+      </div>
+      <div class="featured-editions-grid">
+        <article class="edition-card edition-card--friction">
+          <p class="edition-overline">THE FRICTION HIGHLANDS · V SPOT EDITIONS</p>
+          <h3><a href="https://walkingintofriction.netlify.app/">Friction as Currency</a></h3>
+          <p class="edition-subtitle">A modern guide to better living through technology.</p>
+          <p class="edition-talk"><strong>Talk angle</strong> What convenience removes, what it costs, and the friction worth keeping.</p>
+          <a class="edition-open" href="https://walkingintofriction.netlify.app/">Open the coffee-table edition <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="edition-card edition-card--canal">
+          <p class="edition-overline">THE DEEP TIME RANGES · A TOWPATH WALK</p>
+          <h3><a href="https://clintons-folly.netlify.app/">Clinton’s Folly</a></h3>
+          <p class="edition-subtitle">The Erie Canal, Canvass White, and the work beneath the big idea.</p>
+          <p class="edition-talk"><strong>Talk angle</strong> Build the canal by walking it: learning through infrastructure, mud and iteration.</p>
+          <a class="edition-open" href="https://clintons-folly.netlify.app/">Begin the towpath walk <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="edition-card edition-card--compute">
+          <p class="edition-overline">THE MACHINE FRONTIER · A DISPUTATION</p>
+          <h3><a href="https://prisoners-of-compute.netlify.app/">Prisoners of Compute</a></h3>
+          <p class="edition-subtitle">A Reformation story about power, geography and the mortgage on the cathedral.</p>
+          <p class="edition-talk"><strong>Talk angle</strong> Where the AI economy meets the physical map—and who owns the rails.</p>
+          <a class="edition-open" href="https://prisoners-of-compute.netlify.app/">Enter the disputation <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="edition-card edition-card--rain">
+          <p class="edition-overline">THE DEEP TIME RANGES · NATURAL HISTORY SERIES</p>
+          <h3><a href="https://two-million-years-of-rain.netlify.app/">Two Million Years of Rain</a></h3>
+          <p class="edition-subtitle">A natural history plate about recognition, adaptation and deep time.</p>
+          <p class="edition-talk"><strong>Talk angle</strong> From dinosaurs to commerce: recognition beats tracking when the world changes.</p>
+          <a class="edition-open" href="https://two-million-years-of-rain.netlify.app/">View the natural history edition <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
     <VinlandMap regions={regions} />
 
     <section class="essay-directory" id="essay-directory" aria-labelledby="directory-title">
@@ -33,11 +74,11 @@ const essayCount = regions.reduce((sum, region) => sum + region.essays.length, 0
           </header>
           <div class="essay-grid">
             {region.essays.map((essay, essayIndex) => (
-              <a class="essay-card" href={'/vinland/' + essay.slug + '/'} aria-label={'Read ' + essay.title + ' in ' + region.name}>
+              <a class="essay-card" href={essay.editionUrl || '/vinland/' + essay.slug + '/'} aria-label={essay.editionUrl ? 'Open the illustrated edition of ' + essay.title : 'Read ' + essay.title + ' in ' + region.name}>
                 <span class="essay-card-top"><span>ESSAY {String(essayIndex + 1).padStart(2, '0')}</span><span class="essay-status">{essay.status}</span></span>
                 <h4>{essay.title}</h4>
                 <p>{essay.teaser}</p>
-                <span class="essay-card-cta">Read this essay <b aria-hidden="true">↗</b></span>
+                <span class="essay-card-cta">{essay.editionUrl ? "Open illustrated edition" : "Read this essay"} <b aria-hidden="true">↗</b></span>
               </a>
             ))}
           </div>
@@ -76,4 +117,35 @@ const essayCount = regions.reduce((sum, region) => sum + region.essays.length, 0
 @media(max-width:850px) { .essay-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:580px) { .vinland-index { padding-top:36px; } .essay-directory { margin-top:48px; } .essay-grid { grid-template-columns:1fr; } .region-heading { grid-template-columns:1fr; gap:5px; } .region-heading p { grid-column:auto; } .region-index { white-space:normal; } .essay-card { min-height:0; } }
 @media(prefers-reduced-motion:reduce) { .essay-card { transition:none; } }
+.featured-editions { margin:32px 0 42px; }
+.featured-editions-head { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:16px; }
+.featured-editions-head > div { max-width:760px; }
+.featured-editions-head h2 { margin:7px 0 8px; color:#F3F1EC; font:clamp(1.7rem,3vw,2.5rem)/1.05 var(--display); }
+.featured-editions-head p:last-child { max-width:64ch; margin:0; color:#aeb1c5; line-height:1.55; }
+.keynote-link { flex:0 0 auto; padding:10px 13px; border:1px solid #D2B48C; color:#D2B48C; text-decoration:none; font:700 .62rem var(--mono); letter-spacing:.09em; text-transform:uppercase; }
+.keynote-link:hover,.keynote-link:focus-visible { background:#D2B48C; color:#0A0A0A; outline:none; }
+.featured-editions-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.edition-card { position:relative; isolation:isolate; display:flex; min-height:300px; flex-direction:column; padding:20px; overflow:hidden; border:1px solid #6b604b; color:#211c17; }
+.edition-card h3 { margin:10px 0 7px; font:clamp(1.45rem,2.1vw,2rem)/1.03 Georgia,serif; }
+.edition-card h3 a { color:inherit; text-decoration:none; }
+.edition-card h3 a:hover { text-decoration:underline; text-underline-offset:4px; }
+.edition-overline { margin:0; font:700 .54rem/1.45 var(--mono); letter-spacing:.13em; text-transform:uppercase; }
+.edition-subtitle { margin:0; font:italic .92rem/1.45 Georgia,serif; }
+.edition-talk { margin:17px 0 18px; font-size:.78rem; line-height:1.52; }
+.edition-talk strong { display:block; margin-bottom:4px; font:700 .54rem var(--mono); letter-spacing:.14em; text-transform:uppercase; }
+.edition-open { display:flex; justify-content:space-between; gap:10px; align-items:center; margin-top:auto; padding-top:11px; border-top:1px solid currentColor; color:inherit; font:700 .56rem var(--mono); letter-spacing:.08em; text-decoration:none; text-transform:uppercase; }
+.edition-open:hover,.edition-open:focus-visible { text-decoration:underline; text-underline-offset:3px; outline:none; }
+.edition-card--friction { background:radial-gradient(ellipse at 20% 5%,#f2cd72,#c89939 58%,#ab7e28); border-color:#553f19; color:#211608; }
+.edition-card--friction::after { content:"V"; position:absolute; z-index:-1; right:-8px; bottom:34px; color:#24190712; font:11rem/1 Georgia,serif; }
+.edition-card--canal { background:linear-gradient(180deg,#e1e7d8 0 67%,#bccdbf 67% 69%,#e1e7d8 69%); border-color:#607765; color:#243b31; }
+.edition-card--canal::after { content:""; position:absolute; z-index:-1; right:-34px; top:40px; width:145px; height:95px; border:2px dashed #46664d65; border-radius:50%; transform:rotate(-25deg); }
+.edition-card--compute { background:#eee5d1; border:3px double #6d2d2b; color:#241c19; }
+.edition-card--compute .edition-overline,.edition-card--compute .edition-talk strong { color:#8f302d; }
+.edition-card--compute h3 { letter-spacing:-.03em; }
+.edition-card--rain { background:#e5dcc3; border:3px double #747356; color:#353c2e; }
+.edition-card--rain::before { content:""; position:absolute; z-index:-1; inset:8px; border:1px solid #74735655; pointer-events:none; }
+@media(max-width:1000px) { .featured-editions-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:700px) { .featured-editions-head { align-items:flex-start; flex-direction:column; gap:14px; } }
+@media(max-width:520px) { .featured-editions-grid { grid-template-columns:1fr; } .edition-card { min-height:250px; } }
+@media(prefers-reduced-motion:reduce) { .edition-card { transition:none; } }
 </style>
