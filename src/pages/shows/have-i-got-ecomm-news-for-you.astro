@@ -31,7 +31,13 @@ import Base from '../../layouts/Base.astro';
 
         <figure class="host-screen">
           <div class="screen-top"><span>V-SPOT LIVE</span><span class="on-air"><i></i> ON AIR</span></div>
-          <img src="/brand/murt.jpg" alt="Vinny O’Brien seated behind his desk, ready to host Have I Got Ecomm News For You?" />
+          <div class="studio-art" role="img" aria-label="Illustrated game-show desk for host Vinny O’Brien; not a photograph">
+            <span class="art-kicker">THE V-SPOT STUDIO</span>
+            <div class="art-spotlight" aria-hidden="true"></div>
+            <div class="art-show-title">HAVE I GOT<br /><strong>ECOMM</strong><br />NEWS FOR YOU?</div>
+            <div class="art-cue">FACT? <span>·</span> FORECAST? <span>·</span> NONSENSE?</div>
+            <div class="art-desk"><span>VINNY O’BRIEN · HOST</span><strong>V-SPOT</strong></div>
+          </div>
           <figcaption><span>AT THE DESK</span><strong>Vinny O’Brien · Host</strong></figcaption>
         </figure>
 
@@ -135,7 +141,18 @@ import Base from '../../layouts/Base.astro';
 .imrg-description { color:#565663; font:600 .58rem/1.2 var(--mono); letter-spacing:.03em; text-transform:uppercase; max-width:105px; }
 .host-screen { align-self:center; margin:0; padding:10px; border:1px solid #ddbd86; background:#080a13; box-shadow:0 16px 46px #0009,0 0 0 5px #0a0a0a88; transform:rotate(1deg); }
 .host-screen::before { content:""; position:absolute; inset:5px; border:1px solid #f3f1ec38; pointer-events:none; }
-.host-screen img { width:100%; aspect-ratio:1.57; object-fit:cover; object-position:center 43%; display:block; filter:saturate(.88) contrast(1.02); }
+..studio-art { position:relative; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:13px; overflow:hidden; width:100%; aspect-ratio:1.57; padding:24px; color:#f3f1ec; text-align:center; background:radial-gradient(ellipse at 50% 34%,#35203b 0,#17152a 46%,#0b1020 100%); }
+.studio-art::before,.studio-art::after { content:""; position:absolute; top:-18%; width:42%; height:86%; border-radius:50%; filter:blur(19px); opacity:.5; pointer-events:none; }
+.studio-art::before { left:-16%; background:linear-gradient(120deg,transparent,#e8272a); transform:rotate(22deg); }
+.studio-art::after { right:-16%; background:linear-gradient(240deg,transparent,#7864a9); transform:rotate(-22deg); }
+.art-kicker,.art-cue { position:relative; z-index:1; color:#d2b48c; font:700 .56rem var(--mono); letter-spacing:.19em; }
+.art-show-title { position:relative; z-index:1; color:#f3f1ec; font:clamp(1.2rem,3vw,2.25rem)/.98 var(--display); text-shadow:0 2px 18px #000; }
+.art-show-title strong { color:#ff7778; }
+.art-cue { color:#c8c8d1; font-size:.48rem; letter-spacing:.11em; }
+.art-cue span { color:#ff7778; }
+.art-desk { position:absolute; z-index:1; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:24%; padding:11px 16px; border-top:2px solid #d2b48c; background:linear-gradient(180deg,#151324,#080a13); box-shadow:0 -10px 24px #0008; }
+.art-desk span { color:#d2b48c; font:700 .52rem var(--mono); letter-spacing:.12em; }
+.art-desk strong { color:#ff7778; font:700 1.15rem var(--display); letter-spacing:.13em; }
 .screen-top { display:flex; justify-content:space-between; align-items:center; padding:2px 4px 9px; color:var(--tan); font:700 .58rem var(--mono); letter-spacing:.16em; }
 .on-air { display:flex; align-items:center; gap:6px; color:#ff7778; }
 .on-air i { width:7px; height:7px; border-radius:50%; background:var(--red); box-shadow:0 0 10px var(--red); }
