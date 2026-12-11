@@ -74,7 +74,7 @@ const destinations = [
       button.addEventListener('click', () => {
         viewport.scrollBy({
           left: Number(button.dataset.railDirection) * viewport.clientWidth * 0.72,
-          behavior: reducedMotion ? 'instant' : 'smooth',
+          behavior: reducedMotion ? 'auto' : 'smooth',
         });
       });
     });
