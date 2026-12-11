@@ -82,6 +82,7 @@ import Base from '../layouts/Base.astro';
               <option>Camp Tralee</option>
               <option>NRF dinner or live event</option>
               <option>2027 programme</option>
+              <option data-interest="hignfy">Have I Got Ecomm News For You? · London 2027</option>
               <option>Something else</option>
             </select>
           </label>
@@ -103,6 +104,13 @@ import Base from '../layouts/Base.astro';
       </div>
     </section>
   </main>
+  <script is:inline>
+    const partnerParams = new URLSearchParams(window.location.search);
+    const partnerForm = document.querySelector('form[name="partner-enquiry"]');
+    const hignfyOption = partnerForm?.querySelector('option[data-interest="hignfy"]');
+    const opportunitySelect = partnerForm?.querySelector('select[name="opportunity"]');
+    if (partnerParams.get("interest") === "hignfy" && hignfyOption && opportunitySelect) opportunitySelect.value = hignfyOption.value;
+  </script>
   <script src="/backstage/request.js" is:inline></script>
 </Base>
 <style>
