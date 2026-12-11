@@ -11,6 +11,7 @@ export function getStaticPaths() {
 }
 
 const { essay, region } = Astro.props;
+const regionAccent = region.accent || '#D2B48C';
 const published = bodies[essay.slug] || null;
 
 /**
@@ -29,10 +30,14 @@ const migrating = /migrating in/i.test(essay.status);
 const siblings = region.essays.filter(e => e.slug !== essay.slug);
 ---
 <Base title={`${essay.title} — VINLAND | V-Spot Media`} description={essay.teaser} type="Article">
-  <main class="wrap page">
-    <p class="kicker"><a href="/vinland/" style="color:inherit">VINLAND</a> · {region.name}</p>
-    <h1>{essay.title}</h1>
-    <p class="standfirst">{essay.teaser}</p>
+  <main class="wrap page essay-page" style={'--essay-accent:' + regionAccent}>
+    <header class="essay-cover">
+      <p class="essay-overline"><a href="/vinland/">VINLAND</a> · LONG READ</p>
+      <p class="essay-region">{region.name}</p>
+      <h1>{essay.title}</h1>
+      <p class="standfirst">{essay.teaser}</p>
+      <div class="essay-meta"><span>{essay.status}</span><span>AN ESSAY FROM TRALEE</span></div>
+    </header>
 
     {hasBody && faqs[essay.slug] && <section id="faq"><p class="kicker">Essay FAQ</p><h2>{faqs[essay.slug][0]}</h2><p>{faqs[essay.slug][1]}</p></section>}
     {hero && (
@@ -68,11 +73,12 @@ const siblings = region.essays.filter(e => e.slug !== essay.slug);
         <p class="grid-label">Also in {region.name}</p>
         <div class="programming" style="margin-top:14px">
           {siblings.map(e => (
-            <a class="slot" href={`/vinland/${e.slug}/`} style="--accent:#D2B48C">
+            <a class="slot" href={`/vinland/${e.slug}/`} style={'--accent:' + regionAccent}>
               <div class="body">
                 <span class="time">Essay</span>
                 <h3 style="font-size:1.15rem">{e.title}</h3>
                 <span class="status">{e.status}</span>
+                <p style="font-size:.77rem;color:#a0a0a0;margin-top:8px">{e.teaser}</p>
               </div>
             </a>
           ))}
@@ -80,12 +86,30 @@ const siblings = region.essays.filter(e => e.slug !== essay.slug);
       </section>
     )}
 
-    <p class="muted" style="margin-top:30px"><a href="/vinland/">← Back to the chart</a></p>
+    <p class="muted" style="margin-top:30px"><a href="/vinland/#essay-directory">← Browse every VINLAND essay</a></p>
     <div style="height:56px"></div>
   </main>
 </Base>
 
 <style>
+  .essay-page { padding-top:42px; }
+  .essay-cover { position:relative; isolation:isolate; overflow:hidden; padding:clamp(24px,5vw,52px); margin:0 0 24px; border:1px solid color-mix(in srgb,var(--essay-accent) 42%,#343a58); border-left:4px solid var(--essay-accent); background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--essay-accent) 18%,#10132a),#10132a 55%,#0a0d1b); }
+  .essay-cover::after { content:""; position:absolute; z-index:-1; right:-70px; top:-90px; width:300px; height:300px; border:1px solid color-mix(in srgb,var(--essay-accent) 32%,transparent); border-radius:50%; box-shadow:0 0 0 22px color-mix(in srgb,var(--essay-accent) 5%,transparent),0 0 0 46px color-mix(in srgb,var(--essay-accent) 4%,transparent); }
+  .essay-overline { margin:0 0 18px; color:var(--essay-accent); font:700 .65rem var(--mono); letter-spacing:.2em; text-transform:uppercase; }
+  .essay-overline a { color:inherit; text-decoration:none; }
+  .essay-region { margin:0 0 8px; color:#a0a0a0; font:700 .62rem var(--mono); letter-spacing:.15em; text-transform:uppercase; }
+  .essay-cover h1 { position:relative; max-width:900px; margin:0 0 12px; color:#F3F1EC; font:clamp(2.6rem,6.3vw,5.25rem)/.98 var(--display); letter-spacing:-.02em; }
+  .essay-cover .standfirst { max-width:68ch; margin:0; color:#c9cdd8; }
+  .essay-meta { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+  .essay-meta span { padding:6px 9px; border:1px solid color-mix(in srgb,var(--essay-accent) 44%,transparent); color:var(--essay-accent); font:700 .55rem var(--mono); letter-spacing:.11em; text-transform:uppercase; }
+  .essay-page .essaybody { border-top:1px solid color-mix(in srgb,var(--essay-accent) 25%,transparent); padding-top:22px; }
+  .essay-page .essaybody :global(h2), .essay-page .essaybody :global(h3) { color:var(--essay-accent); }
+  .essay-page .essayhero img { border-color:color-mix(in srgb,var(--essay-accent) 36%,transparent); }
+  .essay-page .elsewhere { border-left-color:var(--essay-accent); }
+  .essay-page .readbtn { background:var(--essay-accent); color:#0A0A0A; }
+  .essay-page .readbtn:hover { filter:brightness(1.12); }
+  .essay-page .alsohere .slot { border-left:2px solid var(--essay-accent); }
+  .essay-page .alsohere .slot:hover { border-left-color:#E8272A; }
   .standfirst { font-size: 1.14rem; line-height: 1.6; color: #c9cdd8; max-width: 62ch; }
   .essayhero { margin: 22px 0 0; max-width: 66ch; }
   .essayhero img { display: block; width: 100%; height: auto; border: 1px solid rgba(210,180,140,.2); }
