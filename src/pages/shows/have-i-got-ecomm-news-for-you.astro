@@ -1,152 +1,183 @@
 ---
 import Base from '../../layouts/Base.astro';
 ---
-<Base title="Have I Got Ecomm News For You? | London 2027" description="Ten live London shows. Three founding partners. Ecommerce news put on the spot. Have I Got Ecomm News For You? is coming in 2027, in person, with sponsor enquiries open." type="WebPage">
+<Base title="Have I Got Ecomm News For You? | Live in London 2027" description="A live, in-person London news quiz for ecommerce and retail. Ten monthly shows, two teams of three, one host and IMRG as media partner. Coming 2027; sponsor enquiries are open." type="WebPage">
   <main class="event-page">
     <div class="wrap">
       <header class="event-hero">
+        <img class="hero-backdrop" src="/brand/still-nearlynews.jpg" alt="" aria-hidden="true" />
+        <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-copy">
-          <p class="eyebrow">A V-Spot live event · Central London</p>
+          <p class="eyebrow">V-Spot Media presents · Central London</p>
           <div class="event-stamps" aria-label="Coming in 2027, live and in person">
-            <span>COMING 2027</span><span>LONDON · LIVE &amp; IN PERSON</span><span>SPONSORS WELCOME</span>
+            <span>COMING 2027</span><span>IN PERSON · LONDON</span><span>SPONSORS WELCOME</span>
           </div>
           <h1>Have I Got<br /><em>Ecomm News</em><br />For You?</h1>
-          <p class="event-headline">Coming 2027.<br /><span>Accepting sponsors now.</span></p>
-          <p class="event-intro">Ten months. Three founding partners. An industry with a lot to answer for.</p>
-          <p class="event-subintro">A live ecommerce news quiz, a room full of commerce people and a media programme that keeps the conversation going all year.</p>
+          <p class="event-headline">Ten months. Three partners.<br /><span>An industry with a lot to answer for.</span></p>
+          <p class="event-intro">A live news quiz for the people doing the work in commerce. Two teams. The month’s headlines. A room full of people who know exactly why that press release is funny.</p>
           <div class="event-actions">
-            <a class="button primary" href="/sponsors/?interest=hignfy#partner-enquiry">Apply to become a founding sponsor →</a>
-            <a class="button secondary" href="#the-format">See the format</a>
+            <a class="button primary" href="/subscribe/">Get show announcements →</a>
+            <a class="button secondary" href="/sponsors/?interest=hignfy#partner-enquiry">Become a founding sponsor →</a>
           </div>
-          <p class="event-note">February–November 2027 · Ten planned editions · Dates and venue confirmed with partners</p>
+          <div class="hero-partner">
+            <span class="partner-caption">MEDIA PARTNER</span>
+            <a class="imrg-lockup" href="https://www.imrg.org/" target="_blank" rel="noopener noreferrer" aria-label="IMRG, the show's media partner">
+              <span class="imrg-mark" aria-hidden="true">imrg</span>
+              <span class="imrg-description">UK eCommerce Association</span>
+            </a>
+          </div>
         </div>
-        <aside class="scoreboard" aria-label="The show format">
-          <p class="scoreboard-label">The monthly briefing</p>
-          <div class="score"><span>02</span><small>TEAMS</small></div>
-          <div class="score"><span>06</span><small>PLAYERS</small></div>
-          <div class="score"><span>01</span><small>HOST</small></div>
-          <div class="scoreboard-rule"></div>
-          <p class="scoreboard-copy">Retail. Marketplaces. Delivery. Returns. AI. Customer experience.</p>
-          <span class="scoreboard-stamp">NO SPIN ZONE*</span>
-          <small class="scoreboard-foot">*Some spin may be unavoidable.</small>
-        </aside>
-        <div class="stage-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+        <figure class="host-screen">
+          <div class="screen-top"><span>V-SPOT LIVE</span><span class="on-air"><i></i> ON AIR</span></div>
+          <img src="/brand/murt.jpg" alt="Vinny O’Brien seated behind his desk, ready to host Have I Got Ecomm News For You?" />
+          <figcaption><span>AT THE DESK</span><strong>Vinny O’Brien · Host</strong></figcaption>
+        </figure>
+
+        <div class="hero-ticker" aria-label="Show schedule">
+          <span>10 MONTHLY SHOWS</span><b>✳</b><span>FEBRUARY–NOVEMBER 2027</span><b>✳</b><span>LIVE IN LONDON</span><b>✳</b><span>NO LIVESTREAM. JUST THE ROOM.</span>
+        </div>
       </header>
 
-      <section class="event-format" id="the-format" aria-labelledby="format-title">
-        <div class="format-heading">
-          <p class="eyebrow">The show</p>
-          <h2 id="format-title">Commerce news.<br /><em>Put on the spot.</em></h2>
-          <p>Two teams of three take on the headlines, the claims and the corporate statements that arrived wearing a very confident hat. Vinny hosts; the room gets the context, the competition and the punchlines.</p>
+      <section class="event-explainer" id="the-night" aria-labelledby="night-title">
+        <div class="section-intro">
+          <p class="eyebrow">What is it?</p>
+          <h2 id="night-title">Not another panel.<br /><em>A news quiz with a live audience.</em></h2>
+          <p>Each month, two teams of three go head-to-head on the stories shaping retail and ecommerce. Vinny hosts from the desk, the audience gets the jokes and the context, and the people on stage have to defend what their industry has been up to.</p>
         </div>
-        <div class="format-grid">
-          <article><span class="number">01 / THE HEADLINES</span><h3>The month in commerce</h3><p>Retail, marketplaces, delivery, returns, AI and customer experience: the stories shaping how the industry works.</p></article>
-          <article><span class="number">02 / THE GAME</span><h3>Two teams. One host.</h3><p>Three players on each side, guided through sharp news rounds and games in a hosted show of around 40 minutes.</p></article>
-          <article><span class="number">03 / THE ROOM</span><h3>Properly in person</h3><p>Meet the room before the show, stay for the conversation afterwards, and leave the conference-panel voice at the door.</p></article>
+        <div class="night-strip">
+          <article class="night-card"><span>BEFORE THE SHOW</span><strong>Meet the room.</strong><p>Arrive, grab a drink and make the introductions the conference app never quite manages.</p></article>
+          <article class="night-card night-card-live"><span>THE LIVE QUIZ</span><strong>About 40 minutes.</strong><p>News, games and informed nonsense. Two teams of three, with the host keeping score and order in roughly equal measure.</p></article>
+          <article class="night-card"><span>AFTER THE SHOW</span><strong>Stay for the good bit.</strong><p>More conversation with people who work in retail, brands and the commerce ecosystem around them.</p></article>
         </div>
-        <p class="format-footnote">The live event itself is unrecorded so people can speak freely. Any public media is produced separately and agreed in advance.</p>
+        <div class="topic-line"><span>ON THE CARDS</span><p>Retail headlines · Marketplaces · Delivery · Returns · AI · Customer experience · The occasional triumph of a press release over common sense</p></div>
+        <p class="room-note">The monthly room is unrecorded so people can speak freely. Any public media is prepared separately. Dates, venue and guest line-up are being developed for the 2027 season.</p>
+      </section>
+
+      <section class="game-round" aria-labelledby="round-title">
+        <div class="round-heading">
+          <p class="eyebrow">A taste of the game</p>
+          <h2 id="round-title">The headlines are real.<br /><em>The answers may be questionable.</em></h2>
+        </div>
+        <div class="round-board">
+          <article><span>ROUND 01</span><h3>Fact, forecast or press release?</h3><p>Separate the number from the noise before the next quarterly update lands.</p></article>
+          <article><span>ROUND 02</span><h3>Translate the jargon</h3><p>Turn “frictionless customer journey” into the plain-English version we all recognise.</p></article>
+          <article><span>ROUND 03</span><h3>Who said that?</h3><p>Match the headline to the company statement that somehow made it more interesting.</p></article>
+        </div>
+        <p class="round-foot">Round names and games are illustrative; the monthly news sets the actual questions.</p>
       </section>
 
       <section class="partner-vision" aria-labelledby="partner-vision-title">
         <div class="partner-vision-heading">
-          <p class="eyebrow">The founding partner invitation</p>
+          <p class="eyebrow">For the founding partners</p>
           <h2 id="partner-vision-title">The room is the moment.<br /><em>The partnership runs all year.</em></h2>
           <p>The proposed package connects presence at the live shows with useful, clearly credited activity across V-Spot Media. Every deliverable is agreed before a partner commits.</p>
         </div>
         <div class="partner-grid">
           <article><span class="partner-icon">01</span><div><h3>Be part of the room</h3><p>Partner branding and host acknowledgement at each show, with four guest places per event in the proposed package.</p></div></article>
           <article><span class="partner-icon">02</span><div><h3>Stay in the invitation</h3><p>Partner credit, logo and tracked link across each event invitation, reminder and follow-up email.</p></div></article>
-          <article><span class="partner-icon">03</span><div><h3>Take a place on air</h3><p>Ten bespoke spoken partner spots in The V-Spot News, shaped in Vinny’s voice and agreed with you.</p></div></article>
+          <article><span class="partner-icon">03</span><div><h3>Take a place on air</h3><p>Ten bespoke spoken partner spots in The V-Spot News, written and delivered in Vinny’s own style.</p></div></article>
           <article><span class="partner-icon">04</span><div><h3>Travel across the shows</h3><p>Monthly partner credits in The Struggle Bus and The Ostrich Report, with links in the show notes.</p></div></article>
-          <article><span class="partner-icon">05</span><div><h3>Give the story more room</h3><p>Dedicated LinkedIn and Substack features, plus event coverage that extends the conversation beyond the night.</p></div></article>
-          <article><span class="partner-icon">06</span><div><h3>See what actually happened</h3><p>A partner profile on the show site and monthly reporting on attendance, activity and distribution as the programme runs.</p></div></article>
+          <article><span class="partner-icon">05</span><div><h3>Give the story more room</h3><p>Dedicated LinkedIn and Substack features, plus partner credits in the event coverage.</p></div></article>
+          <article><span class="partner-icon">06</span><div><h3>See what actually happened</h3><p>A linked partner profile on the show site and monthly delivery and performance reporting.</p></div></article>
         </div>
-        <p class="partner-caveat">These are proposed founding-partner deliverables, not a fixed rate card. The exact scope, audience priorities and measures are agreed together before anything is signed. Attendance and reach are reported as they happen; no audience number is being promised before the venue and programme are confirmed.</p>
+        <p class="partner-caveat">This is the proposed founding-partner package for discussion. The audience is being built for the series; attendance and reach will be reported as they happen. Final dates, venue, partner mix, deliverables and measures are agreed before signing.</p>
+        <a class="button sponsor-cta" href="/sponsors/?interest=hignfy#partner-enquiry">Start a sponsor enquiry →</a>
       </section>
 
-      <section class="sponsor-panel" aria-labelledby="sponsor-title">
+      <section class="attend-panel" aria-labelledby="attend-title">
         <div>
-          <p class="eyebrow">Three founding partner places</p>
-          <h2 id="sponsor-title">Put your name behind<br /><em>the conversation.</em></h2>
-          <p>We’re speaking with brands that want to be part of a frank, good-natured conversation about the industry they serve. Tell us who you need to reach and what a useful partnership would do. We’ll shape the details from there.</p>
-          <p class="pass-note">Start the enquiry and your details will be turned into a private backstage pass: a clear record of what you sent, ready for the next conversation.</p>
+          <p class="eyebrow">Coming 2027 · London · Live and in person</p>
+          <h2 id="attend-title">Get out of the group chat.<br /><em>Into the room.</em></h2>
+          <p>Dates and venue will be announced as the programme takes shape. Follow The V-Spot for the first details on the live nights and guest line-up.</p>
         </div>
-        <a class="button primary" href="/sponsors/?interest=hignfy#partner-enquiry">Create a sponsor backstage pass →</a>
-      </section>
-
-      <section class="event-close">
-        <p class="eyebrow">Coming 2027 · Central London · Live and in person</p>
-        <h2>An industry with a lot to answer for.</h2>
-        <p>Dates, venue, audience profile and final partner mix are being confirmed with the founding group. If this sounds like your kind of room, start the conversation now.</p>
-        <a href="/sponsors/?interest=hignfy#partner-enquiry">Start a sponsor enquiry →</a>
+        <a class="button primary" href="/subscribe/">Keep me posted →</a>
       </section>
     </div>
   </main>
 </Base>
 <style>
-.event-page { padding: 38px 0 84px; background: #0a0a0a; }
+.event-page { padding: 28px 0 84px; background:#0a0a0a; }
 .event-hero {
-  position: relative; overflow: hidden; isolation: isolate;
-  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(220px, .55fr);
-  align-items: center; gap: clamp(24px, 5vw, 64px);
-  min-height: 590px; padding: clamp(28px, 5.5vw, 68px);
-  border: 1px solid #474154;
-  background: radial-gradient(ellipse at 82% 16%, #55212f 0, #241a32 36%, #111427 72%);
+  position:relative; isolation:isolate; overflow:hidden;
+  display:grid; grid-template-columns:minmax(0,1.05fr) minmax(330px,.95fr);
+  align-items:center; gap:clamp(22px,4vw,48px);
+  min-height:640px; padding:clamp(26px,5vw,62px);
+  border:1px solid #474154; background:#101222;
 }
-.hero-copy,.scoreboard { position: relative; z-index: 1; }
-.eyebrow,.number { color: var(--tan); font: 700 .72rem/1.5 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
-.eyebrow { margin: 0 0 12px; }
-.event-stamps { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 18px; }
-.event-stamps span { padding:7px 10px; border:1px solid #686077; color:#f3f1ec; background:#0a0a0a66; font:700 .62rem var(--mono); letter-spacing:.1em; }
+.hero-backdrop,.hero-shade { position:absolute; z-index:-2; inset:0; width:100%; height:100%; }
+.hero-backdrop { object-fit:cover; object-position:center 44%; opacity:.73; }
+.hero-shade { z-index:-1; background:linear-gradient(90deg,rgba(8,10,20,.96) 0%,rgba(8,10,20,.88) 45%,rgba(8,10,20,.48) 100%),linear-gradient(0deg,#090b18 0%,transparent 38%); }
+.hero-copy,.host-screen { position:relative; z-index:1; }
+.eyebrow,.number,.partner-caption { color:var(--tan); font:700 .7rem/1.5 var(--mono); letter-spacing:.16em; text-transform:uppercase; }
+.eyebrow { margin:0 0 12px; }
+.event-stamps { display:flex; flex-wrap:wrap; gap:7px; margin:18px 0 17px; }
+.event-stamps span { padding:7px 9px; border:1px solid #b1a59b88; color:#f3f1ec; background:#0a0a0a9c; font:700 .58rem/1.3 var(--mono); letter-spacing:.08em; }
 .event-stamps span:first-child { border-color:var(--red); color:#ff9a9c; }
-.event-hero h1 { margin:0; color:var(--paper); font:clamp(3.2rem,7.3vw,6.6rem)/.88 var(--display); letter-spacing:-.02em; }
-.event-hero h1 em { color:#ff7778; font-style:normal; text-shadow:0 0 28px #e8272a55; }
-.event-headline { margin:24px 0 8px; color:var(--paper); font:clamp(1.55rem,2.7vw,2.25rem)/1.08 var(--display); }
+.event-hero h1 { margin:0; color:var(--paper); font:clamp(3.1rem,6.8vw,5.9rem)/.87 var(--display); letter-spacing:-.025em; text-shadow:0 3px 20px #000; }
+.event-hero h1 em { color:#ff7778; font-style:normal; text-shadow:0 0 22px #e8272a77; }
+.event-headline { margin:20px 0 8px; color:var(--paper); font:clamp(1.25rem,2.1vw,1.8rem)/1.12 var(--display); }
 .event-headline span { color:#ff9a9c; }
-.event-intro { max-width:690px; margin:12px 0 5px; color:var(--tan); font:clamp(1.12rem,2vw,1.55rem)/1.3 var(--display); }
-.event-subintro { max-width:630px; color:#d0d1da; font-size:1.04rem; }
-.event-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:23px; }
-.button { display:inline-block; padding:12px 18px; border:1px solid var(--tan); text-decoration:none; font:700 .74rem/1.3 var(--mono); letter-spacing:.04em; text-transform:uppercase; }
+.event-intro { max-width:620px; margin:12px 0 0; color:#e3e1e4; font-size:1.02rem; line-height:1.55; }
+.event-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:21px; }
+.button { display:inline-block; padding:12px 15px; border:1px solid var(--tan); color:var(--paper); text-decoration:none; font:700 .68rem/1.35 var(--mono); letter-spacing:.035em; text-transform:uppercase; }
 .button.primary { color:#fff; background:var(--red); border-color:var(--red); }
-.button.secondary { color:var(--paper); background:#10122299; }
+.button.secondary { background:#0c1020d9; }
 .button:hover,.button:focus-visible { outline:2px solid var(--tan); outline-offset:3px; }
-.event-note { margin:18px 0 0; color:#b8b8c5; font:.64rem/1.6 var(--mono); letter-spacing:.04em; }
-.scoreboard { padding:22px; border:1px solid #e8c99a88; background:#090b18c9; box-shadow:10px 12px 0 #0a0a0a55; transform:rotate(1.2deg); }
-.scoreboard-label { margin:0 0 13px; color:var(--tan); font:700 .65rem var(--mono); letter-spacing:.14em; text-transform:uppercase; }
-.score { display:flex; align-items:baseline; justify-content:space-between; padding:9px 0; border-bottom:1px solid #35364a; }
-.score span { color:#ff7778; font:clamp(2.5rem,5vw,4rem)/1 var(--display); }
-.score small { color:#c9c4bd; font:700 .62rem var(--mono); letter-spacing:.14em; }
-.scoreboard-rule { height:4px; margin:18px 0; background:repeating-linear-gradient(90deg,var(--red) 0 14px,transparent 14px 20px); }
-.scoreboard-copy { color:#dedbe0; font-size:.9rem; line-height:1.5; }
-.scoreboard-stamp { display:inline-block; margin-top:12px; padding:7px 9px; border:2px solid var(--red); color:#ff9a9c; font:700 .62rem var(--mono); letter-spacing:.12em; transform:rotate(-3deg); }
-.scoreboard-foot { display:block; margin-top:10px; color:#9699aa; font:.58rem/1.5 var(--mono); }
-.stage-lights { position:absolute; z-index:0; right:-8%; bottom:-33%; width:56%; height:96%; display:flex; align-items:flex-start; justify-content:space-around; opacity:.65; transform:rotate(-18deg); pointer-events:none; }
-.stage-lights span { width:13%; height:78%; background:linear-gradient(180deg,#ff777833,#e8272a00 76%); filter:blur(19px); }
-.event-format,.partner-vision { padding:clamp(42px,6vw,72px) 0; border-bottom:1px solid #343a58; }
-.format-heading,.partner-vision-heading { max-width:760px; margin-bottom:30px; }
-.format-heading h2,.partner-vision h2,.sponsor-panel h2,.event-close h2 { margin:10px 0 14px; color:var(--paper); font:clamp(2rem,4.5vw,3.8rem)/1 var(--display); }
-.format-heading h2 em,.partner-vision h2 em,.sponsor-panel h2 em { color:#ff7778; font-style:normal; }
-.format-heading > p:last-child,.partner-vision-heading > p:last-child,.sponsor-panel p:not(.eyebrow),.event-close p:not(.eyebrow) { max-width:720px; color:#c8c8d1; }
-.format-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
-.format-grid article { min-height:204px; padding:22px; border:1px solid #343a58; background:linear-gradient(150deg,#171c38,#101326); }
-.format-grid h3 { margin:14px 0 9px; color:var(--paper); font:1.42rem/1.1 var(--display); }
-.format-grid p { margin:0; color:#c2c3cf; font-size:.93rem; }
-.format-footnote { margin:20px 0 0; padding:14px 16px; border-left:3px solid var(--tan); color:#aeb1c5; font-size:.86rem; }
+.hero-partner { display:flex; align-items:center; gap:13px; margin-top:25px; padding:12px 14px; width:max-content; max-width:100%; border-left:3px solid #a8cf3a; background:#f7f6f1; }
+.partner-caption { color:#555366; font-size:.55rem; white-space:nowrap; }
+.imrg-lockup { display:flex; align-items:center; gap:9px; color:#333; text-decoration:none; }
+.imrg-mark { color:#48235f; font:700 1.65rem/.9 var(--body); letter-spacing:-.09em; }
+.imrg-mark::first-letter { color:#81bb27; }
+.imrg-description { color:#565663; font:600 .58rem/1.2 var(--mono); letter-spacing:.03em; text-transform:uppercase; max-width:105px; }
+.host-screen { align-self:center; margin:0; padding:10px; border:1px solid #ddbd86; background:#080a13; box-shadow:0 16px 46px #0009,0 0 0 5px #0a0a0a88; transform:rotate(1deg); }
+.host-screen::before { content:""; position:absolute; inset:5px; border:1px solid #f3f1ec38; pointer-events:none; }
+.host-screen img { width:100%; aspect-ratio:1.57; object-fit:cover; object-position:center 43%; display:block; filter:saturate(.88) contrast(1.02); }
+.screen-top { display:flex; justify-content:space-between; align-items:center; padding:2px 4px 9px; color:var(--tan); font:700 .58rem var(--mono); letter-spacing:.16em; }
+.on-air { display:flex; align-items:center; gap:6px; color:#ff7778; }
+.on-air i { width:7px; height:7px; border-radius:50%; background:var(--red); box-shadow:0 0 10px var(--red); }
+.host-screen figcaption { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 5px 3px; color:var(--paper); }
+.host-screen figcaption span { color:var(--tan); font:700 .6rem var(--mono); letter-spacing:.15em; }
+.host-screen figcaption strong { font:1rem var(--display); }
+.hero-ticker { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; margin:6px -12px -30px; padding:11px 12px; border-top:1px solid #f3f1ec3b; color:#f3f1ec; background:#0a0a0ac7; font:700 .58rem var(--mono); letter-spacing:.12em; }
+.hero-ticker b { color:#ff7778; }
+.event-explainer,.game-round,.partner-vision { padding:clamp(42px,6vw,72px) 0; border-bottom:1px solid #343a58; }
+.section-intro,.round-heading,.partner-vision-heading { max-width:780px; margin:0 0 27px; }
+.section-intro h2,.round-heading h2,.partner-vision h2,.attend-panel h2 { margin:10px 0 14px; color:var(--paper); font:clamp(2rem,4.7vw,3.8rem)/1 var(--display); }
+.section-intro h2 em,.round-heading h2 em,.partner-vision h2 em,.attend-panel h2 em { color:#ff7778; font-style:normal; }
+.section-intro > p:last-child,.partner-vision-heading > p:last-child { max-width:760px; color:#c8c8d1; font-size:1.02rem; }
+.night-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.night-card { min-height:174px; padding:20px; border:1px solid #343a58; background:linear-gradient(150deg,#171c38,#101326); }
+.night-card span,.round-board article > span { color:var(--tan); font:700 .6rem var(--mono); letter-spacing:.14em; }
+.night-card strong { display:block; margin:14px 0 7px; color:var(--paper); font:1.4rem/1.1 var(--display); }
+.night-card p { margin:0; color:#c2c3cf; font-size:.88rem; }
+.night-card-live { border-color:var(--red); background:linear-gradient(145deg,#321622,#12172d); }
+.topic-line { display:grid; grid-template-columns:auto 1fr; gap:15px; align-items:start; margin-top:16px; padding:15px 18px; border-left:3px solid var(--red); background:#121528; }
+.topic-line span { color:#ff9a9c; font:700 .62rem var(--mono); letter-spacing:.14em; white-space:nowrap; }
+.topic-line p { margin:0; color:#d5d4dc; font-size:.9rem; }
+.room-note,.round-foot { margin:17px 0 0; color:#aeb1c5; font-size:.82rem; }
+.round-heading { margin-bottom:22px; }
+.round-board { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.round-board article { min-height:185px; padding:20px; background:#f3f1ec; color:#14151b; border-bottom:5px solid var(--red); box-shadow:0 8px 20px #0005; }
+.round-board article:nth-child(1) { transform:rotate(-.7deg); }
+.round-board article:nth-child(2) { transform:translateY(7px); }
+.round-board article:nth-child(3) { transform:rotate(.7deg); }
+.round-board article > span { color:#8d1d24; }
+.round-board h3 { margin:16px 0 9px; font:1.38rem/1.08 var(--display); }
+.round-board p { margin:0; color:#4f5059; font-size:.9rem; }
+.partner-vision-heading { margin-bottom:26px; }
 .partner-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-.partner-grid article { display:flex; gap:16px; min-height:144px; padding:20px; border:1px solid #343a58; background:linear-gradient(145deg,#161b35,#101326); }
-.partner-icon { flex:0 0 40px; width:40px; height:40px; display:grid; place-items:center; border:1px solid #725f65; color:#ff9698; font:700 .7rem var(--mono); }
-.partner-grid h3 { margin:1px 0 7px; color:var(--paper); font:1.25rem/1.15 var(--display); }
-.partner-grid p { margin:0; color:#c2c3cf; font-size:.88rem; }
-.partner-caveat { margin:20px 0 0; padding:16px 18px; border:1px solid #3a405f; color:#aeb1c5; font-size:.83rem; }
-.sponsor-panel { display:flex; align-items:center; justify-content:space-between; gap:30px; margin-top:38px; padding:clamp(24px,4vw,46px); border-left:4px solid var(--red); background:#15192f; }
-.sponsor-panel h2 { font-size:clamp(2rem,4vw,3.2rem); }
-.sponsor-panel > div { max-width:720px; }
-.sponsor-panel .button { flex:0 0 auto; }
-.sponsor-panel .pass-note { margin-top:12px; color:var(--tan); font-size:.9rem; }
-.event-close { max-width:760px; padding:56px 0 10px; }
-.event-close h2 { font-size:clamp(1.8rem,4vw,3rem); }
-.event-close a { color:#ff9a9c; font-weight:700; text-underline-offset:4px; }
-@media(max-width:850px) { .event-hero { grid-template-columns:1fr; min-height:0; } .scoreboard { max-width:420px; transform:none; } .event-hero h1 { font-size:clamp(3.2rem,11vw,6rem); } }
-@media(max-width:760px) { .event-page { padding-top:20px; } .format-grid { grid-template-columns:1fr; } .format-grid article { min-height:0; } .partner-grid { grid-template-columns:1fr; } .partner-grid article { min-height:0; } .sponsor-panel { align-items:flex-start; flex-direction:column; } }
-@media(max-width:480px) { .event-hero { padding:26px 20px; } .event-hero h1 { font-size:clamp(3rem,15vw,4.5rem); } .event-actions .button { width:100%; text-align:center; } }
+.partner-grid article { display:flex; gap:15px; min-height:136px; padding:18px; border:1px solid #343a58; background:linear-gradient(145deg,#161b35,#101326); }
+.partner-icon { flex:0 0 40px; width:40px; height:40px; display:grid; place-items:center; border:1px solid #725f65; color:#ff9698; font:700 .68rem var(--mono); }
+.partner-grid h3 { margin:1px 0 7px; color:var(--paper); font:1.2rem/1.15 var(--display); }
+.partner-grid p { margin:0; color:#c2c3cf; font-size:.86rem; }
+.partner-caveat { margin:20px 0 0; padding:15px 17px; border:1px solid #3a405f; color:#aeb1c5; font-size:.82rem; }
+.sponsor-cta { margin-top:17px; }
+.attend-panel { display:flex; align-items:center; justify-content:space-between; gap:30px; margin-top:38px; padding:clamp(24px,4.5vw,44px); border-left:4px solid var(--red); background:radial-gradient(ellipse at 100% 10%,#332036,#15192f 62%); }
+.attend-panel > div { max-width:710px; }
+.attend-panel h2 { font-size:clamp(2rem,4vw,3.2rem); }
+.attend-panel p:not(.eyebrow) { max-width:650px; color:#c8c8d1; }
+@media(max-width:900px) { .event-hero { grid-template-columns:1fr; min-height:0; } .host-screen { width:min(100%,620px); margin:8px auto 0; transform:none; } .hero-ticker { margin-bottom:-25px; } }
+@media(max-width:760px) { .event-page { padding-top:18px; } .night-strip,.round-board { grid-template-columns:1fr; } .night-card,.round-board article { min-height:0; } .round-board article:nth-child(n) { transform:none; } .partner-grid { grid-template-columns:1fr; } .partner-grid article { min-height:0; } .attend-panel { align-items:flex-start; flex-direction:column; } }
+@media(max-width:520px) { .event-hero { padding:24px 18px; } .event-hero h1 { font-size:clamp(2.8rem,14vw,4.2rem); } .event-actions .button { width:100%; text-align:center; } .hero-partner { flex-wrap:wrap; width:100%; } .partner-caption { flex-basis:100%; } .imrg-description { max-width:135px; } .hero-ticker { justify-content:flex-start; gap:8px; font-size:.52rem; } .topic-line { grid-template-columns:1fr; gap:6px; } .host-screen figcaption { align-items:flex-start; flex-direction:column; gap:3px; } }
 </style>
