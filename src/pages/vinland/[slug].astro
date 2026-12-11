@@ -25,7 +25,7 @@ const published = bodies[essay.slug] || null;
  */
 const hasBody = !!(published && typeof published.html === 'string' && published.html.length > 0);
 const hero = published && published.hero;
-const elsewhere = !hasBody && !!essay.url;
+const elsewhere = !hasBody && (!!essay.url || !!essay.editionUrl);
 const migrating = /migrating in/i.test(essay.status);
 const siblings = region.essays.filter(e => e.slug !== essay.slug);
 ---
@@ -38,6 +38,13 @@ const siblings = region.essays.filter(e => e.slug !== essay.slug);
       <p class="standfirst">{essay.teaser}</p>
       <div class="essay-meta"><span>{essay.status}</span><span>AN ESSAY FROM TRALEE</span></div>
     </header>
+
+    {essay.editionUrl && (
+      <section class="edition-callout" aria-label="Illustrated essay edition" style={'--essay-accent:' + regionAccent}>
+        <div><p class="callout-kicker">A VSpot Editions presentation</p><h2>{essay.title}, in its own world</h2><p>The illustrated edition brings this essay to life with a design built around its subject. Its keynote angle is ready to travel into the room, too.</p></div>
+        <a href={essay.editionUrl}>Open the illustrated edition <span aria-hidden="true">↗</span></a>
+      </section>
+    )}
 
     {hasBody && faqs[essay.slug] && <section id="faq"><p class="kicker">Essay FAQ</p><h2>{faqs[essay.slug][0]}</h2><p>{faqs[essay.slug][1]}</p></section>}
     {hero && (
@@ -56,8 +63,8 @@ const siblings = region.essays.filter(e => e.slug !== essay.slug);
 
     {elsewhere && (
       <div class="elsewhere">
-        <p>The full essay lives on The V Spot for now. This URL is its permanent address, and it moves in here as part of the VINLAND migration.</p>
-        <a class="readbtn" href={essay.url} rel="noopener">Read the full essay →</a>
+        <p>{essay.editionUrl ? "The dedicated illustrated edition is live. This VINLAND address now takes you directly to the complete essay experience." : "The full essay lives on The V Spot for now. This URL is its permanent address, and it moves in here as part of the VINLAND migration."}</p>
+        <a class="readbtn" href={essay.editionUrl || essay.url} rel="noopener">{essay.editionUrl ? "Open the illustrated edition →" : "Read the full essay →"}</a>
       </div>
     )}
 
@@ -134,4 +141,12 @@ const siblings = region.essays.filter(e => e.slug !== essay.slug);
   .essaybody :global(.series-nav a:hover) { color: #E8272A; }
   .essaybody :global(.source-note-inline) { color: #8a8f9c; font-size: .84rem; border-top: 1px solid rgba(210,180,140,.18); padding-top: 14px; margin-top: 26px; }
   .essaybody :global(.source-note-inline a) { color: #D2B48C; }
+  .edition-callout { display:flex; justify-content:space-between; align-items:center; gap:24px; margin:22px 0 28px; padding:20px 22px; border:1px solid color-mix(in srgb,var(--essay-accent) 48%,#343a58); border-left:4px solid var(--essay-accent); background:linear-gradient(120deg,color-mix(in srgb,var(--essay-accent) 18%,#10132a),#10132a 68%); }
+  .edition-callout > div { max-width:60ch; }
+  .edition-callout .callout-kicker { margin:0 0 6px; color:var(--essay-accent); font:700 .56rem var(--mono); letter-spacing:.14em; text-transform:uppercase; }
+  .edition-callout h2 { margin:0 0 6px; color:#F3F1EC; font:clamp(1.25rem,2.5vw,1.8rem)/1.1 var(--display); }
+  .edition-callout p:last-child { margin:0; color:#b8bdcc; font-size:.84rem; line-height:1.5; }
+  .edition-callout > a { flex:0 0 auto; padding:11px 14px; background:var(--essay-accent); color:#0A0A0A; font:700 .62rem var(--mono); letter-spacing:.07em; text-decoration:none; text-transform:uppercase; }
+  .edition-callout > a:hover,.edition-callout > a:focus-visible { filter:brightness(1.12); outline:2px solid #F3F1EC; outline-offset:3px; }
+  @media(max-width:640px) { .edition-callout { align-items:flex-start; flex-direction:column; } }
 </style>
