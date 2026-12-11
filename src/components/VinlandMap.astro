@@ -208,7 +208,7 @@ const rhumbs = Array.from({ length: 16 }, (_, i) => (i * Math.PI) / 8);
             <p class="vp-kicker">MATCHING LANDFALLS</p>
             <div class="search-result-list">
               {essays.map(e => (
-                <a href={`/vinland/${e.slug}/`} data-search-item data-search-text={`${e.title} ${e.teaser || ''} ${e.regionName}`.toLowerCase()} data-search-region={slug(e.regionName)} hidden>
+                <a href={e.editionUrl || `/vinland/${e.slug}/`} data-search-item data-search-text={`${e.title} ${e.teaser || ''} ${e.regionName}`.toLowerCase()} data-search-region={slug(e.regionName)} hidden>
                   <span>{e.title}</span><small>{e.regionName.replace(/^The /, '')}</small>
                 </a>
               ))}
@@ -242,7 +242,7 @@ const rhumbs = Array.from({ length: 16 }, (_, i) => (i * Math.PI) / 8);
           <p class="vp-line">{r.line}</p>
           <div class="vp-list">
             {r.essays.map(e => (
-              <a href={`/vinland/${e.slug}/`}>
+              <a href={e.editionUrl || `/vinland/${e.slug}/`}>
                 <span class="vp-title">{e.title}</span>
                 <span class="vp-status">{e.status}</span>
                 {e.teaser && <span class="vp-teaser">{e.teaser}</span>}
@@ -261,7 +261,7 @@ const rhumbs = Array.from({ length: 16 }, (_, i) => (i * Math.PI) / 8);
             {route.entries.map((e,i) => (
               <li>
                 <span class="stop-num">{String(i + 1).padStart(2,'0')}</span>
-                <a href={`/vinland/${e.slug}/`}>
+                <a href={e.editionUrl || `/vinland/${e.slug}/`}>
                   <span class="vp-title">{e.title}</span>
                   <span class="route-region" data-route-region={slug(e.regionName)}>{e.regionName.replace(/^The /, '')}</span>
                 </a>
