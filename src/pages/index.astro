@@ -95,6 +95,10 @@ const studioArt = '/brand/hero-backlot.jpg';
         ))}</div>
       </section>}
       <MallrattsPane />
+      <section class="green-room" aria-label="Get involved with The V-Spot">
+        <div><p class="meta beat">A word from the green room</p><h2>Got a story worth the chair?</h2><p>Pitch yourself or someone with a good tale for The Ostrich Report or The Struggle Bus.</p><a href="/guest/">Apply to be a guest →</a></div>
+        <div><p class="meta beat">The commercial break</p><h2>Want to back the work?</h2><p>Explore show sponsorships, campaigns and live partnerships, then send us the shape of your idea.</p><a href="/sponsors/#partner-enquiry">Talk about becoming a partner →</a></div>
+      </section>
       <section class="newsletter-banner" id="subscribe" aria-labelledby="newsletter-title">
         <div>
           <h2 class="section-title" id="newsletter-title">The V-Spot in your inbox</h2>
@@ -177,9 +181,14 @@ const studioArt = '/brand/hero-backlot.jpg';
   .studio-shows .section-top { padding-top: 0; border-top: 0; }
   .studio-shows a:hover { color: #ffadab; }
   .studio-shows a:focus-visible { outline-color: #f0c797; }
+  .green-room { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; border: 1px solid var(--rule); background: var(--rule); }
+  .green-room > div { background: #f3eee6; padding: clamp(18px, 3vw, 30px); }
+  .green-room h2 { font: 1.6rem/1.15 var(--display); margin: 9px 0; }
+  .green-room p:not(.meta) { color: var(--quiet); max-width: 50ch; }
+  .green-room a { font-weight: 700; }
   .newsletter-banner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 20px; padding: clamp(18px, 3.2vw, 34px); border-block: 1px solid var(--rule); background: #eae3db; }
   @media (max-width: 680px) {
-    .front-grid, .reference-desk { grid-template-columns: minmax(0, 1fr); }
+    .front-grid, .reference-desk, .green-room { grid-template-columns: minmax(0, 1fr); }
     .front-header { min-height: 165px; }
     .studio-art { width: 100%; }
     .front-header::before { background: linear-gradient(90deg, #121528f5 1%, #121528de 62%, #12152891 100%); }
