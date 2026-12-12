@@ -1,9 +1,12 @@
 ---
 import { mediaBrand, newsBrand } from "../data/brand.js";
+import SiteAnalytics from "../components/SiteAnalytics.astro";
 import SocialRail from "../components/SocialRail.astro";
 
 const { title = newsBrand.name, description = "Cross-Atlantic B2B media on ecommerce, retail, and AI. Satirical on the surface, analyst-grade underneath.", type = "WebSite", article, noindex = false, showSignup = true, image } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const gaId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID ?? "";
+const enableAnalytics = /^G-[A-Z0-9]{6,20}$/.test(gaId) && !noindex && !/^\/(?:ask|backstage|welcome|diagnostic|api)(?:\/|$)/.test(Astro.url.pathname);
 const publisher = new URL("/#org", Astro.site).href;
 const newsDesk = new URL("/#news", Astro.site).href;
 const navItems = [
@@ -46,6 +49,7 @@ const jsonLd = {
 <!doctype html>
 <html lang="en">
 <head>
+  {enableAnalytics && <meta name="referrer" content="strict-origin" />}
   <meta charset="utf-8" />
   {noindex && <meta name="robots" content="noindex" />}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -91,6 +95,8 @@ const jsonLd = {
       <span><a href="/consulting/">Consulting</a> · <a href="/speaking/">Speaking</a> · <a href="/book/">Book a call</a> · <a href="/welcome/">Backstage</a></span>
       <span><a href="/provenance/">Provenance</a> · <a href="/ai-policy/">AI &amp; data policy</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://www.youtube.com/@thevspotnews">YouTube</a></span>
     </div>
+    {enableAnalytics && <button type="button" data-vspot-analytics-settings hidden aria-expanded="false">Analytics settings</button>}
+    {enableAnalytics && <SiteAnalytics id={gaId} page={canonical.pathname} />}
   </footer>
 </body>
 </html>
