@@ -11,6 +11,14 @@ const cta = {
   '/subscribe/':'newsletter','/sponsors/':'sponsor','/guest/':'guest',
   '/book/':'booking','/speaking/':'speaking','/consulting/':'consulting'
 };
+// These labels identify authored public CTAs, never user inputs or complete URLs.
+const sponsorLinkIds = new Map([
+  ['sponsor_camp_tralee', 'camp_tralee'],
+  ['sponsor_live_quiz_hero', 'live_quiz'],
+  ['sponsor_live_quiz_package', 'live_quiz'],
+  ['sponsor_vspot_media_rate_card', 'vspot_media'],
+  ['sponsor_vspot_media_home', 'vspot_media']
+]);
 const campaigns = {
   utm_source:'campaign_source', utm_medium:'campaign_medium', utm_campaign:'campaign_name',
   utm_id:'campaign_id', utm_content:'campaign_content'
@@ -26,11 +34,22 @@ export function campaignFields(params) {
   }));
   return valid.campaign_source && media.has(valid.campaign_medium) && valid.campaign_name ? valid : {};
 }
-export function eventForLink(raw, placement='main') {
+export function eventForLink(raw, placement='main', authoredId='') {
   let link;
   try { link = new URL(raw, 'https://' + host); } catch { return null; }
-  if (!['http:','https:'].includes(link.protocol)) return null;
   const place = placements.has(placement) ? placement : 'main';
+  const track = sponsorLinkIds.get(authoredId);
+  const local = link.protocol === 'https:' && [host, 'www.' + host].includes(link.hostname);
+  const sponsorDest = local && link.pathname === '/sponsors/';
+  const isMatchingSponsorLink =
+    (authoredId === 'sponsor_camp_tralee' && local && link.pathname === '/backstage/partner/') ||
+    (track === 'live_quiz' && sponsorDest && link.searchParams.get('interest') === 'hignfy') ||
+    (authoredId === 'sponsor_vspot_media_home' && sponsorDest && link.hash === '#partner-enquiry') ||
+    (authoredId === 'sponsor_vspot_media_rate_card' && link.protocol === 'mailto:' && link.pathname === 'vinny@vinnyandco.com');
+  if (track && isMatchingSponsorLink) return ['cta_click', {
+    destination_type:'sponsor', link_placement:place, link_id:authoredId, sponsor_track:track
+  }];
+  if (!['http:','https:'].includes(link.protocol)) return null;
   if ([host, 'www.' + host].includes(link.hostname)) {
     const destination = cta[link.pathname.replace(/\/?$/, '/')];
     return destination ? ['cta_click', { destination_type:destination, link_placement:place }] : null;
@@ -130,7 +149,7 @@ export function initAnalytics() {
     if (!active || !link) return;
     const placement = link.closest('header') ? 'header' : link.closest('footer') ? 'footer' :
       link.closest('article') ? 'article' : 'main';
-    const result = eventForLink(link.href, placement);
+    const result = eventForLink(link.href, placement, link.dataset.analyticsLink);
     if (result) emit(...result);
   }, {capture:true, passive:true});
   const played = new WeakSet();
