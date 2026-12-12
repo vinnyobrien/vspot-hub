@@ -1,0 +1,21 @@
+---
+const { id, page } = Astro.props;
+---
+<aside class="analytics-consent" data-vspot-analytics={id} data-page={page} hidden aria-label="Optional site analytics">
+  <p>Allow optional Google Analytics? It helps us see which stories and shows readers use. You can change your choice any time. <a href="/ai-policy/#site-analytics">About analytics</a></p>
+  <div class="analytics-choice">
+    <button type="button" data-choice="yes">Allow analytics</button>
+    <button type="button" data-choice="no">Reject analytics</button>
+  </div>
+</aside>
+<style>
+  .analytics-consent:not([hidden]) { display: grid; gap: .6rem; position: fixed; z-index: 20; bottom: 1rem; left: 1rem; right: 1rem; max-width: 38rem; padding: 1rem; border: 1px solid #626b8a; background: #1a1f3c; color: #fff; box-shadow: 0 4px 20px #0005; }
+  .analytics-consent p { margin: 0; }
+  .analytics-consent a { color: inherit; text-decoration: underline; }
+  .analytics-choice { display:flex; flex-wrap:wrap; gap:.6rem; }
+  .analytics-choice button { font: inherit; padding:.45rem .8rem; }
+</style>
+<script>
+  import { initAnalytics } from '../lib/site-analytics.js';
+  initAnalytics();
+</script>
